@@ -1,15 +1,22 @@
 ---
+import trips from '../data/photo-trips.json';
 const links = [
-  { title: 'Photography', href: '/photography' },
   { title: 'Side B', href: '/side-b' },
   { title: 'Leave a note', href: '/letters' },
 ];
 const currentPath = Astro.url.pathname;
+const photographyIsOpen = currentPath.startsWith('/photography');
 ---
 <aside class="home-sidebar">
   <div class="sidebar-top">
     <a class="wordmark" href="/">Rhianna Sun</a>
     <nav class="home-nav" aria-label="Explore sections">
+      <details class="nav-group" open={photographyIsOpen}>
+        <summary class="home-link">Photography</summary>
+        <div class="photo-subnav">
+          {trips.map((trip) => <a class="home-sublink" href={`/photography/${trip.slug}`} aria-current={currentPath === `/photography/${trip.slug}` ? 'page' : undefined}>{trip.place}<span>{trip.month} {trip.year}</span></a>)}
+        </div>
+      </details>
       {links.map((link) => <a class="home-link" href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>{link.title}</a>)}
     </nav>
   </div>

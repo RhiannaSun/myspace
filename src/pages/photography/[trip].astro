@@ -1,0 +1,38 @@
+---
+import '../../styles/site.css';
+import SiteSidebar from '../../components/SiteSidebar.astro';
+import trips from '../../data/photo-trips.json';
+export function getStaticPaths() {
+  return trips.map((trip) => ({ params: { trip: trip.slug }, props: { trip } }));
+}
+const { trip } = Astro.props;
+const photos = trip.photos;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={`${trip.place} photographs, ${trip.month} ${trip.year}.`} />
+  <title>{trip.place} · {trip.month} {trip.year} — Rhianna Sun</title>
+</head>
+<body class="section-page trip-page-shell">
+  <main class="home-layout">
+    <SiteSidebar />
+    <section class="trip-content" aria-label={`${trip.place} photo collection`}>
+      <header class="trip-heading">
+        <div><span class="trip-kicker">Photography · {trip.place}</span><h1>{trip.month} {trip.year}</h1></div>
+        <span class="trip-count">{String(photos.length).padStart(2, '0')} photographs</span>
+      </header>
+      <div class="trip-gallery">
+        {photos.map((photo, index) => (
+          <figure class="trip-figure">
+            <img src={photo.src} alt={photo.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} />
+            <figcaption><span>{trip.place} · {trip.month} {trip.year}</span><span>{String(index + 1).padStart(2, '0')}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  </main>
+</body>
+</html>
