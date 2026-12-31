@@ -1,22 +1,29 @@
 ---
 import '../styles/site.css';
-const tiles = [
-  {title:'Self introduction', description:'A little about me.', href:'/about'},
-  {title:'Photography', description:'A collection of moments.', href:'/photography'},
-  {title:'Side B', description:'Dance, art, and other explorations.', href:'/side-b'},
-  {title:'Write a letter to me', description:'Leave a personal note.', href:'/letters'}
-];
+import SiteSidebar from '../components/SiteSidebar.astro';
 ---
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Rhianna — Personal space</title></head>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Rhianna’s personal space." />
+  <title>Rhianna Sun</title>
+</head>
 <body class="home-page">
-<header><a class="wordmark" href="/">Rhianna</a><span class="edition">Personal space</span></header>
-<main class="home">
-<aside class="portrait"><div class="photo"><img src="/portrait.jpeg" alt="Rhianna sitting by a fountain" /></div><span class="caption">Portrait</span></aside>
-<nav class="grid" aria-label="Explore sections">
-{tiles.map(tile => <a class="tile" href={tile.href}><span><h2>{tile.title}</h2><p class="description">{tile.description}</p></span></a>)}
-</nav>
-</main>
-<footer><span>© {new Date().getFullYear()} Rhianna</span><span>Personal space</span></footer>
-</body></html>
+  <main class="home-layout">
+    <SiteSidebar />
+    <div class="home-main">
+      <section class="home-introduction" aria-label="Introduction">
+        <p class="intro-placeholder">I was born in a village beneath Mount Wuyi and spent my teenage years in Quanzhou. At eighteen, I left for the United States. Seattle, New York, and Cupertino have each held a part of my life. When I travel, I look for people in the frame. A gesture, a pause, a passing exchange: these give a place its measure and make a view belong to a moment. I photograph them to mark time. I draw and dance, following my interest in flow and color. For the same reason, I studied applied math in school, drawn to fluid dynamics and visualization. Now I work as an engineer at Apple.</p>
+      </section>
+      <section class="home-visual" aria-label="Portrait">
+      <figure class="hero-portrait">
+        <img src="/portrait.jpeg" alt="Rhianna sitting beside a fountain in a park" />
+        <figcaption>Central Park · November 2022</figcaption>
+      </figure>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

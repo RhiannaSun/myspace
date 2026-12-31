@@ -1,0 +1,17 @@
+---
+const links = [
+  { title: 'Photography', href: '/photography' },
+  { title: 'Side B', href: '/side-b' },
+  { title: 'Leave a note', href: '/letters' },
+];
+const currentPath = Astro.url.pathname;
+---
+<aside class="home-sidebar">
+  <div class="sidebar-top">
+    <a class="wordmark" href="/">Rhianna Sun</a>
+    <nav class="home-nav" aria-label="Explore sections">
+      {links.map((link) => <a class="home-link" href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>{link.title}</a>)}
+    </nav>
+  </div>
+  <a class="sidebar-contact" href="/letters">Get in touch <span aria-hidden="true">↗</span></a>
+</aside>

@@ -1,12 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
 *{box-sizing:border-box}
-:root{color-scheme:light;--paper:#f2ebcf;--ink:#a9a95b;--muted:#b1afa5;--line:#c5a226;--hover:#e5d9ae;--portrait:38%;--space:18px;--heading:35px}
+:root{color-scheme:light;--paper:#ffffff;--ink:#20201e;--muted:#777774;--line:#e4e4e0;--hover:#f4f4f1;--portrait:38%;--space:18px;--heading:35px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
 body.home-page{height:100svh;min-height:420px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
 a{color:inherit;text-decoration:none}
 header,footer{display:flex;align-items:center;justify-content:space-between;padding:20px 4.5%;font-size:12px;letter-spacing:.08em}
 header{border-bottom:1px solid var(--line)}
-.wordmark{font:23px "Instrument Serif",Georgia,serif;letter-spacing:-.04em}
+.wordmark{font:30px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.045em;color:#20201e}
 .edition,footer,.caption,.description{color:var(--muted)}
 .home{min-height:0;display:grid;grid-template-columns:var(--portrait) minmax(0,1fr);padding:0 4.5%}
 .portrait{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0;padding:14px 10% 14px 0;border-right:1px solid var(--line)}
@@ -45,3 +45,50 @@ h1,h2{font-size:24px;margin-bottom:5px}
 .description{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Homepage layout concept: quiet navigation rail with one large portrait. */
+body.home-page{height:100svh;min-height:520px;display:block;overflow:hidden}
+.home-layout{height:100%;min-height:0;display:grid;grid-template-columns:minmax(210px,23%) minmax(0,1fr);padding:0 4.25%}
+.home-sidebar{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:36px 32px 28px 0;border-right:1px solid var(--line)}
+.sidebar-top{display:flex;flex-direction:column;align-items:flex-start}
+.home-page .wordmark{font:30px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.045em;color:#20201e}
+.sidebar-note{margin:20px 0 0;color:#777774;font:11px/1.6 Arial,Helvetica,sans-serif;letter-spacing:.035em}
+.home-nav{display:flex;flex-direction:column;align-items:flex-start;gap:11px;margin-top:clamp(52px,12vh,112px)}
+.home-link{font:17px/1.18 "Instrument Serif",Georgia,serif;color:#20201e;transition:color .2s,transform .2s}
+.home-link:hover,.home-link:focus-visible{color:#666662;transform:translateX(3px)}
+.home-link:focus-visible,.sidebar-contact:focus-visible{outline:1px solid var(--line);outline-offset:5px}
+.sidebar-contact{display:flex;align-items:center;gap:9px;color:#777774;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.sidebar-contact span{font-size:14px;transition:transform .2s}
+.sidebar-contact:hover span{transform:translate(2px,-2px)}
+.home-main{min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,32%);align-items:center;gap:clamp(24px,4vw,68px);padding:30px 0 30px clamp(30px,5vw,80px)}
+.home-introduction{min-width:0;max-width:520px}
+.intro-placeholder{margin:0;color:#777774;font:clamp(13px,1vw,15px)/1.7 "Instrument Serif",Georgia,serif}
+.home-visual{min-width:0;min-height:0;display:flex;align-items:center;justify-content:flex-end;padding:0}
+.hero-portrait{height:auto;width:auto;max-height:62svh;max-width:100%;aspect-ratio:auto;margin:0;display:flex;flex-direction:column;align-items:flex-start}
+.hero-portrait img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(62svh - 21px);object-fit:contain;object-position:center}
+.hero-portrait figcaption{padding-top:8px;color:#777774;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+@media(max-width:700px){
+  body.home-page{height:auto;min-height:100svh;overflow:auto}
+  .home-layout{height:auto;min-height:100svh;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);padding:0 5%}
+  .home-sidebar{padding:22px 0 17px;border-right:0;border-bottom:1px solid var(--line)}
+  .sidebar-note{margin-top:10px}
+  .home-nav{width:100%;flex-direction:row;flex-wrap:wrap;gap:8px 20px;margin-top:22px}
+  .home-link{font-size:16px}
+  .sidebar-contact{position:absolute;top:26px;right:5%;font-size:9px}
+  .home-main{grid-template-columns:1fr;grid-template-rows:auto auto;gap:20px;padding:26px 0 30px}
+  .home-introduction{max-width:600px}
+  .intro-placeholder{font-size:15px;line-height:1.65}
+  .home-visual{padding:0;justify-content:flex-end}
+  .hero-portrait{height:auto;width:auto;max-height:48svh;max-width:74%}
+  .hero-portrait img{max-height:calc(48svh - 21px)}
+}
+@media(prefers-reduced-motion:reduce){.home-link,.sidebar-contact span{transition:none}}
+
+.section-page{height:100svh;min-height:520px;overflow:hidden}
+.section-page .home-layout{height:100%;min-height:0}
+.section-content{min-width:0;display:flex;flex-direction:column;justify-content:center;padding:40px clamp(30px,5vw,80px)}
+.section-content .back{align-self:flex-start;color:#777774;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 38px}
+.section-content h1{font-size:clamp(30px,4vw,48px);margin:0 0 16px;color:#20201e}
+.section-content p{max-width:520px;margin:0;color:#777774;font-size:14px;line-height:1.7}
+.home-link[aria-current=page]{color:#777774}
+@media(max-width:700px){.section-page{height:auto;min-height:100svh;overflow:auto}.section-page .home-layout{height:auto;min-height:100svh;grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:0 5%}.section-content{padding:32px 0}.section-content .back{margin-bottom:28px}}
