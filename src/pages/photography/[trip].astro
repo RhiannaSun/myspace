@@ -40,7 +40,7 @@ for (let index = 0; index < photos.length;) {
           <div class:list={['trip-row', `trip-row-${row.orientation}`]}>
             {row.photos.map((photo) => (
               <figure class="trip-figure">
-                <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading={photo.index === 0 ? 'eager' : 'lazy'} fetchpriority={photo.index === 0 ? 'high' : 'auto'} />
+                <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading={photo.index < 2 ? 'eager' : 'lazy'} fetchpriority={photo.index === 0 ? 'high' : 'auto'} />
                 <figcaption><span>{trip.place} · {trip.month} {trip.year}</span><span>{String(photo.index + 1).padStart(2, '0')}</span></figcaption>
               </figure>
             ))}
