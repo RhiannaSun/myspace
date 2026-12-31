@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photography — Rhianna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f2ebcf;--ink:#a9a95b;--muted:#aaa99b;--line:#c5a226;--dim:#bbb9aa;--olive:#626744;--selected:#343b2c}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+body{height:100svh;min-height:580px;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+header{height:74px;padding:0 5.5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.brand{font:25px "Instrument Serif",Georgia,serif;letter-spacing:-.04em;text-transform:none;color:#424738}
+.page-label{color:#777967}
+main{min-height:0;display:grid;grid-template-columns:minmax(190px,24%) minmax(400px,1fr) minmax(250px,27%);padding:0 5.5%}
+.timeline-panel,.gallery-panel,.earth-panel{position:relative;min-height:0}
+.timeline-panel{border-right:1px solid var(--line);padding:26px 16px 25px 0;display:flex;flex-direction:column;align-items:center}
+.eyebrow{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#858475}
+.timeline-scroll{position:relative;width:100%;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c5a226 transparent;margin-top:22px}
+.timeline-scroll:before{content:"";position:absolute;top:16px;bottom:16px;left:50%;width:1px;background:#cec8b3;transform:translateX(-50%)}
+.months{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(37px,1fr);min-height:100%;align-content:stretch}
+.month{appearance:none;border:0;background:transparent;color:var(--dim);font:14px "Instrument Serif",Georgia,serif;cursor:pointer;position:relative;display:flex;align-items:center;min-width:0;padding:4px 10px;transition:color .25s,transform .25s}
+.month:nth-child(odd){grid-column:1;text-align:right;justify-content:flex-end;padding-right:22px}
+.month:nth-child(even){grid-column:2;text-align:left;justify-content:flex-start;padding-left:22px}
+.month:before{content:"";position:absolute;top:50%;width:7px;height:7px;border-radius:50%;background:#c5c2b5;transform:translateY(-50%);transition:background .25s,transform .25s,box-shadow .25s}
+.month:nth-child(odd):before{right:-3px}.month:nth-child(even):before{left:-3px}
+.month:hover{color:#6e7159}.month[aria-current=true]{color:var(--selected);font-weight:600}
+.month[aria-current=true]:before{background:var(--selected);transform:translateY(-50%) scale(1.45);box-shadow:0 0 0 4px #62674418}
+.month:focus-visible{outline:1px solid var(--olive);outline-offset:-2px}
+.year{position:absolute;top:23px;left:0;font:12px "Instrument Serif",Georgia,serif;color:#777967}
+.gallery-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px clamp(22px,4vw,64px);overflow:hidden}
+.gallery-heading{width:100%;display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px}
+h1{font:29px "Instrument Serif",Georgia,serif;font-weight:400;color:#424738;margin:0}
+.month-caption,.count{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8f8d7d}
+.photo-stack{width:min(100%,570px);height:min(66svh,510px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;touch-action:pan-y}
+.neighbor{width:48%;height:18%;flex:none;overflow:hidden;opacity:.68;transform:scale(.95);transition:opacity .38s,transform .38s;cursor:pointer}
+.neighbor.photo-art{position:relative}
+.neighbor:hover{opacity:.9;transform:scale(.98)}
+.active-photo{position:relative;width:100%;height:58%;flex:none;overflow:hidden;box-shadow:0 12px 30px #3d382014;cursor:zoom-in;transition:opacity .28s,transform .28s}
+.active-photo.changing{opacity:.35;transform:translateY(5px) scale(.985)}
+.photo-art{position:absolute;inset:0;overflow:hidden}
+.coast{background:linear-gradient(180deg,#ddd8c8 0 36%,#b9c1b7 37% 43%,#839a98 44% 69%,#b9a783 70% 100%)}
+.coast:before{content:"";position:absolute;left:34%;right:-8%;bottom:15%;height:51%;background:linear-gradient(145deg,#8a8966,#62694e 44%,#b29d73);clip-path:polygon(0 75%,18% 46%,30% 55%,47% 18%,62% 38%,82% 4%,100% 18%,100% 100%,0 100%)}
+.coast:after{content:"";position:absolute;left:8%;top:28%;width:50%;height:5%;background:#eee5d3aa;filter:blur(12px)}
+.city{background:linear-gradient(180deg,#e2d8c1,#d6c5a7 51%,#8b8570 52%,#666458)}
+.city:before{content:"";position:absolute;left:13%;right:12%;bottom:17%;height:60%;background:repeating-linear-gradient(90deg,#877a64 0 18%,#efe1c5 18% 21%,#776d5d 21% 39%);clip-path:polygon(0 25%,17% 8%,35% 22%,52% 0,74% 15%,100% 4%,100% 100%,0 100%)}
+.city:after{content:"";position:absolute;inset:45% 15% 22%;background:repeating-linear-gradient(90deg,transparent 0 12%,#e8dbbf 12% 14%,transparent 14% 28%);opacity:.8}
+.forest{background:linear-gradient(180deg,#c9c5a8,#878d70 54%,#4b5947)}
+.forest:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(78deg,transparent 0 11%,#354a3b 11% 17%,transparent 17% 24%),linear-gradient(90deg,#343e32aa,transparent 37%,#ded0a533 60%,#27382eaa)}
+.forest:after{content:"";position:absolute;left:39%;right:32%;top:43%;bottom:0;background:linear-gradient(155deg,#bdad87,#796b53);clip-path:polygon(47% 0,61% 0,100% 100%,0 100%);opacity:.8}
+.water{background:linear-gradient(180deg,#eee5d2 0 44%,#a7b8b0 45% 58%,#637f7c 59% 100%)}
+.water:before{content:"";position:absolute;inset:33% -15% 24%;background:linear-gradient(170deg,#8c927e,#586a61);clip-path:polygon(0 52%,20% 38%,39% 46%,57% 17%,73% 36%,100% 3%,100% 100%,0 100%)}
+.place-tag{position:absolute;left:15px;bottom:14px;color:#fff8e9;text-shadow:0 1px 8px #25252188;font:17px "Instrument Serif",Georgia,serif;z-index:1}
+.photo-caption{width:100%;min-height:35px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#777967;letter-spacing:.04em}
+.photo-caption strong{font:14px "Instrument Serif",Georgia,serif;color:#424738;font-weight:400}
+.scroll-note{margin-top:8px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#9a9888}
+.earth-panel{border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 8px 18px;overflow:hidden}
+.earth-heading{position:absolute;top:29px;left:0;right:0;text-align:center}
+.earth-hint{position:absolute;bottom:21px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#939181}
+.earth{position:relative;width:min(86%,330px);aspect-ratio:1;border-radius:50%;overflow:hidden;cursor:grab;touch-action:none;background:radial-gradient(circle at 35% 29%,#faf5e6 0%,#e8e2ce 64%,#d1c9b4 100%);box-shadow:inset -18px -6px 28px #958f7c20,inset 8px 5px 18px #fffaf0aa,0 0 0 1px #c8bea4}
+.earth:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset -25px 0 35px #716d5b18,inset 0 0 0 1px #b6ac94aa;pointer-events:none}
+.earth.dragging{cursor:grabbing}
+.land-layer{position:absolute;inset:0;transform-origin:50% 50%;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.earth.dragging .land-layer{transition:none}
+.land{position:absolute;fill:#c9c5aa;stroke:#a6a28d;stroke-width:1.1;stroke-linejoin:round}
+.land-one{left:3%;top:16%;width:93%;height:62%}
+.graticule{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#aaa78f66;stroke-width:.7}
+.marker{position:absolute;width:10px;height:10px;border:2px solid var(--paper);border-radius:50%;background:var(--selected);box-shadow:0 0 0 4px #343b2c24;transform:translate(-50%,-50%);transition:left .45s,top .45s;z-index:2}
+.marker-pulse{position:absolute;inset:-5px;border:1px solid var(--selected);border-radius:50%;animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.7);opacity:.75}100%{transform:scale(1.8);opacity:0}}
+.location{margin-top:25px;text-align:center}
+.location strong{display:block;font:21px "Instrument Serif",Georgia,serif;font-weight:400;color:#424738}
+.location span{display:block;margin-top:5px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#939181}
+dialog{width:min(900px,92vw);padding:12px;border:1px solid #ded6be;background:var(--paper);box-shadow:0 20px 80px #26251b33}
+dialog::backdrop{background:#282a2290}
+.modal-image{width:100%;aspect-ratio:16/10}
+.modal-close{display:block;margin:8px 0 0 auto;background:transparent;border:0;color:#555b44;cursor:pointer;font:12px Arial;padding:7px}
+@media(max-width:850px){body{height:auto;min-height:100svh;overflow:auto;grid-template-rows:auto auto}header{height:59px;padding:0 5%}main{grid-template-columns:95px minmax(0,1fr);grid-template-rows:minmax(520px,72svh) 270px;padding:0 5%}.timeline-panel{grid-column:1;grid-row:1 / span 2;padding-right:9px}.gallery-panel{grid-column:2;grid-row:1;padding:20px 12px}.earth-panel{grid-column:2;grid-row:2;border-left:0;border-top:1px solid var(--line);padding:35px 8px 24px}.earth-heading{top:13px}.earth{width:145px}.location{margin-top:8px}.photo-stack{height:min(53svh,420px)}.active-photo{height:58%}.neighbor{height:15%}.timeline-scroll{margin-top:20px}.months{grid-auto-rows:43px}}
+@media(max-width:520px){main{grid-template-columns:76px minmax(0,1fr);grid-template-rows:minmax(450px,68svh) 245px;padding:0 3%}.timeline-panel{padding-right:5px}.month{font-size:12px}.month:nth-child(odd){padding-right:16px}.month:nth-child(even){padding-left:16px}.month:before{width:6px;height:6px}.gallery-panel{padding:18px 8px}.gallery-heading{margin-bottom:6px}h1{font-size:24px}.month-caption,.count{font-size:8px}.photo-stack{height:50svh;gap:8px}.active-photo{height:59%}.neighbor{width:42%;height:14%}.photo-caption strong{font-size:13px}.photo-caption{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#">Rhianna</a><span class="page-label">Photography archive · concept</span></header>
+<main>
+<aside class="timeline-panel" aria-label="Choose a month"><span class="eyebrow">Timeline</span><span class="year">2026</span><div class="timeline-scroll" id="timeline-scroll"><div class="months" id="months"></div></div></aside>
+<section class="gallery-panel" aria-label="Selected month photo gallery">
+<div class="gallery-heading"><h1>Photography</h1><span class="month-caption" id="month-caption"></span></div>
+<div class="photo-stack" id="photo-stack" tabindex="0" aria-label="Scroll up or down to browse photos">
+<button class="neighbor" id="prev-photo" aria-label="Previous photo"></button>
+<button class="active-photo" id="active-photo" aria-label="Open selected sample photo"><span class="photo-art"></span><span class="place-tag" id="place-tag"></span></button>
+<button class="neighbor" id="next-photo" aria-label="Next photo"></button>
+</div>
+<div class="photo-caption"><strong id="photo-title"></strong><span id="photo-date"></span></div><span class="scroll-note">Scroll through this month</span>
+</section>
+<aside class="earth-panel" aria-label="Rotate Earth to explore locations">
+<span class="eyebrow earth-heading">Location · drag to rotate</span>
+<div class="earth" id="earth" role="application" aria-label="Interactive minimal globe. Drag to choose a photo location.">
+<svg class="graticule" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="149"/><ellipse cx="150" cy="150" rx="66" ry="149"/><ellipse cx="150" cy="150" rx="127" ry="149"/><ellipse cx="150" cy="150" rx="149" ry="49"/><ellipse cx="150" cy="150" rx="149" ry="102"/></svg>
+<div class="land-layer" id="land-layer" aria-hidden="true"><svg class="land land-one" viewBox="0 0 400 260" preserveAspectRatio="none"><path d="M24 42 52 25 76 32 90 20 111 30 121 48 113 62 97 62 90 80 74 88 67 112 49 105 44 84 29 70ZM100 116 119 112 134 129 141 148 133 178 119 201 108 185 104 161 91 141ZM184 49 205 36 222 44 226 59 216 73 199 67ZM215 82 235 66 264 76 274 93 263 110 244 113 236 136 218 147 207 131 212 111 199 98ZM231 142 257 130 278 145 272 169 257 183 249 211 235 193 228 170Z"/></svg></div>
+<div class="marker" id="marker"><span class="marker-pulse"></span></div>
+</div>
+<div class="location"><strong id="location-name"></strong><span id="location-coords"></span></div>
+<span class="earth-hint">Drag the globe · click a photo to enlarge</span>
+</aside>
+</main>
+<dialog id="photo-dialog"><div class="modal-image photo-art" id="modal-image"></div><button class="modal-close" id="modal-close">Close</button></dialog>
+<script>
+const monthNames=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const places=[
+ {name:'Cornwall Coast',lat:50.1,lng:-5.5,scene:'coast',color:'#7d9184'},
+ {name:'Old Town',lat:48.9,lng:2.3,scene:'city',color:'#a58c67'},
+ {name:'Pine Forest',lat:46.8,lng:8.2,scene:'forest',color:'#637456'},
+ {name:'Quiet Water',lat:37.8,lng:-122.4,scene:'water',color:'#6f8d88'}
+];
+const galleryData=monthNames.map((month,mi)=>Array.from({length:4},(_,i)=>{
+ const place=places[(mi+i)%places.length];return {place,scene:place.scene,title:[place.name,'After the rain','Late afternoon','A quiet walk'][i],date:month+' · 2026',index:i+1};
+}));
+let selectedMonth=9,selectedPhoto=0,dragging=false,startX=0,baseRotation=0,rotation=0,dragged=false;
+const $=id=>document.getElementById(id);
+const months=$('months');
+monthNames.forEach((m,i)=>{const b=document.createElement('button');b.className='month';b.textContent=m;b.type='button';b.setAttribute('aria-label',m+' 2026');b.onclick=()=>selectMonth(i);months.append(b)});
+function current(){return galleryData[selectedMonth][selectedPhoto]}
+function longitude(){const value=(((-rotation%360)+360)%360);return value>180?value-360:value}
+function setGlobe(item,smooth=true){const lng=item.place.lng,lat=item.place.lat;rotation=-lng;const layer=$('land-layer');layer.style.transition=smooth?'transform .65s cubic-bezier(.2,.7,.2,1)':'none';layer.style.transform='rotateY('+rotation+'deg) rotateX('+(-lat*.16)+'deg)';$('marker').style.left=(50+lng/3.6)+'%';$('marker').style.top=(50-lat/1.8)+'%';$('location-name').textContent=item.place.name;$('location-coords').textContent=Math.abs(lat).toFixed(1)+'° '+(lat<0?'S':'N')+' · '+Math.abs(lng).toFixed(1)+'° '+(lng<0?'W':'E')}
+function paint(direction){const item=current(),stack=$('photo-stack');const active=$('active-photo'),art=active.querySelector('.photo-art');active.classList.add('changing');window.setTimeout(()=>{art.className='photo-art '+item.scene;$('place-tag').textContent=item.place.name;$('photo-title').textContent=item.title;$('photo-date').textContent=item.date+' · '+String(selectedPhoto+1).padStart(2,'0')+' / 04';$('month-caption').textContent=monthNames[selectedMonth]+' 2026';const prev=galleryData[selectedMonth][(selectedPhoto+3)%4],next=galleryData[selectedMonth][(selectedPhoto+1)%4];$('prev-photo').className='neighbor photo-art '+prev.scene;$('next-photo').className='neighbor photo-art '+next.scene;$('prev-photo').setAttribute('aria-label','Previous photo: '+prev.title);$('next-photo').setAttribute('aria-label','Next photo: '+next.title);$('months').querySelectorAll('.month').forEach((b,i)=>{if(i===selectedMonth)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});setGlobe(item);active.classList.remove('changing');},130)}
+function selectMonth(i){selectedMonth=i;selectedPhoto=0;paint()}
+function stepPhoto(n){selectedPhoto=(selectedPhoto+n+4)%4;paint(n)}
+$('prev-photo').onclick=()=>stepPhoto(-1);$('next-photo').onclick=()=>stepPhoto(1);$('active-photo').onclick=()=>{$('modal-image').className='modal-image photo-art '+current().scene;$('photo-dialog').showModal()};$('modal-close').onclick=()=>$('photo-dialog').close();$('photo-dialog').onclick=e=>{if(e.target===$('photo-dialog'))$('photo-dialog').close()};
+$('photo-stack').addEventListener('wheel',e=>{e.preventDefault();stepPhoto(e.deltaY>0?1:-1)},{passive:false});$('photo-stack').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();stepPhoto(1)}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();stepPhoto(-1)}});
+const earth=$('earth');earth.addEventListener('pointerdown',e=>{dragging=true;dragged=false;startX=e.clientX;baseRotation=rotation;earth.classList.add('dragging');earth.setPointerCapture(e.pointerId)});earth.addEventListener('pointermove',e=>{if(!dragging)return;const delta=(e.clientX-startX)*.65;if(Math.abs(delta)>4)dragged=true;rotation=baseRotation+delta;$('land-layer').style.transform='rotateY('+rotation+'deg)';$('marker').style.left=(50+longitude()/3.6)+'%'});earth.addEventListener('pointerup',()=>{if(!dragging)return;dragging=false;earth.classList.remove('dragging');if(dragged){const lng=longitude();let best=0,dist=999;galleryData[selectedMonth].forEach((p,i)=>{const d=Math.abs(((p.place.lng-lng+540)%360)-180);if(d<dist){dist=d;best=i}});selectedPhoto=best;paint()}else stepPhoto(1)});earth.addEventListener('pointercancel',()=>{dragging=false;earth.classList.remove('dragging')});
+paint();
+</script>
+</body>
+</html>
