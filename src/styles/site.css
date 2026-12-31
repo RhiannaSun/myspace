@@ -90,6 +90,10 @@ body.home-page{height:100svh;min-height:520px;display:block;overflow:hidden}
 .section-content .back{align-self:flex-start;color:#777774;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 38px}
 .section-content h1{font-size:clamp(30px,4vw,48px);margin:0 0 16px;color:#20201e}
 .section-content p{max-width:520px;margin:0;color:#777774;font-size:14px;line-height:1.7}
+.side-b-entry{display:flex;align-items:center;justify-content:space-between;max-width:520px;margin-top:28px;padding:17px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:400 22px/1.2 "Instrument Serif",Georgia,serif;transition:color .2s,padding .2s}
+.side-b-entry:hover,.side-b-entry:focus-visible{color:#777774;padding-left:5px;padding-right:5px}
+.side-b-entry span:last-child{font:14px/1 Arial,Helvetica,sans-serif;color:#a4a4a0}
+.side-b-entry:focus-visible{outline:1px solid var(--line);outline-offset:4px}
 .home-link[aria-current=page]{color:#777774}
 @media(max-width:700px){.section-page{height:auto;min-height:100svh;overflow:auto}.section-page .home-layout{height:auto;min-height:100svh;grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:0 5%}.section-content{padding:32px 0}.section-content .back{margin-bottom:28px}}
 .nav-group{width:100%}
@@ -102,6 +106,39 @@ body.home-page{height:100svh;min-height:520px;display:block;overflow:hidden}
 .home-sublink span{font:9px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#b6b5b1}
 .home-sublink:hover,.home-sublink:focus-visible{color:#4d4d49}
 .home-sublink:hover span,.home-sublink:focus-visible span{color:#777774}
+.home-sublink[aria-current=page]{color:#4d4d49}
+.art-page-shell{min-height:100svh;overflow:visible}
+.art-page-shell .home-layout{min-height:100svh;align-items:start}
+.art-page-shell .home-sidebar{position:sticky;top:0;height:100svh}
+.art-content{min-width:0;padding:clamp(28px,5vh,52px) clamp(24px,4.5vw,66px) 64px}
+.art-content .back{display:inline-block;margin:0 0 34px;color:#777774;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.art-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:clamp(28px,5vh,54px)}
+.art-heading h1{margin:0;color:#20201e;font:400 clamp(25px,3vw,36px)/1.1 "Instrument Serif",Georgia,serif}
+.art-heading span{padding-bottom:3px;color:#a6a6a2;font-size:9px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.art-gallery{width:100%}
+.art-slide{width:100%;margin:0}
+.art-stage{height:min(67svh,760px);min-height:320px;display:flex;align-items:center;justify-content:center}
+.art-stage img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.art-details{min-height:88px;max-width:760px;margin:20px auto 0;color:#777774}
+.art-caption{display:block;min-height:20px;color:#20201e;font:400 20px/1.2 "Instrument Serif",Georgia,serif}
+.art-caption:empty::before{content:"Caption";color:#b2b2ae}
+.art-description{margin:7px 0 0;font-size:12px;line-height:1.6}
+.art-description p{margin:0 0 12px}
+.art-controls{display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:26px auto 0;padding-top:15px;border-top:1px solid var(--line)}
+.art-controls button{padding:6px 0;border:0;background:transparent;color:#777774;font:11px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.05em;cursor:pointer;transition:color .2s}
+.art-controls button:hover,.art-controls button:focus-visible{color:#20201e}
+.art-controls button:focus-visible{outline:1px solid var(--line);outline-offset:4px}
+.art-position{color:#a6a6a2;font-size:9px;letter-spacing:.1em}
+@media(max-width:700px){
+  .art-page-shell .home-layout{grid-template-columns:1fr;grid-template-rows:auto auto;padding:0 5%}
+  .art-page-shell .home-sidebar{position:relative;top:auto;height:auto}
+  .art-content{padding:26px 0 42px}
+  .art-content .back{margin-bottom:26px}
+  .art-heading{margin-bottom:28px}
+  .art-stage{height:min(58svh,600px);min-height:250px}
+  .art-details{margin-top:17px}
+  .art-controls{margin-top:20px}
+}
 
 /* Trip pages read as a vertical photo story; the navigation stays beside the scroll. */
 .trip-page-shell{height:auto;min-height:100svh;overflow:visible}
