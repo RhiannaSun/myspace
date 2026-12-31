@@ -7,6 +7,17 @@ export function getStaticPaths() {
 }
 const { trip } = Astro.props;
 const photos = trip.photos;
+const photoRows = [];
+for (let index = 0; index < photos.length;) {
+  const first = { ...photos[index], index };
+  if (photos[index].orientation === 'portrait' && photos[index + 1]?.orientation === 'portrait') {
+    photoRows.push({ orientation: 'pair', photos: [first, { ...photos[index + 1], index: index + 1 }] });
+    index += 2;
+  } else {
+    photoRows.push({ orientation: photos[index].orientation, photos: [first] });
+    index += 1;
+  }
+}
 ---
 <!doctype html>
 <html lang="en">
@@ -25,11 +36,15 @@ const photos = trip.photos;
         <span class="trip-count">{String(photos.length).padStart(2, '0')} photographs</span>
       </header>
       <div class="trip-gallery">
-        {photos.map((photo, index) => (
-          <figure class="trip-figure">
-            <img src={photo.src} alt={photo.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} />
-            <figcaption><span>{trip.place} · {trip.month} {trip.year}</span><span>{String(index + 1).padStart(2, '0')}</span></figcaption>
-          </figure>
+        {photoRows.map((row) => (
+          <div class:list={['trip-row', `trip-row-${row.orientation}`]}>
+            {row.photos.map((photo) => (
+              <figure class="trip-figure">
+                <img src={photo.src} alt={photo.alt} loading={photo.index === 0 ? 'eager' : 'lazy'} fetchpriority={photo.index === 0 ? 'high' : 'auto'} />
+                <figcaption><span>{trip.place} · {trip.month} {trip.year}</span><span>{String(photo.index + 1).padStart(2, '0')}</span></figcaption>
+              </figure>
+            ))}
+          </div>
         ))}
       </div>
     </section>
