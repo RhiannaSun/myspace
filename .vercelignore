@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+homepage-concept.html
+design-studio.html
+index.html
+style.css
+script.js
+/portrait.jpeg

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homepage design studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9e8e4;color:#282823;font:14px/1.45 Arial,Helvetica,sans-serif}
+.studio{min-height:100vh;display:grid;grid-template-columns:280px minmax(0,1fr)}
+aside{background:#fff;border-right:1px solid #d6d4ce;padding:24px;overflow:auto}
+h1{font:400 30px Georgia,serif;letter-spacing:-.05em;margin:0 0 4px}p{margin:0;color:#66645d}
+fieldset{border:0;border-top:1px solid #deddd7;margin:23px 0 0;padding:15px 0 0;min-width:0}
+legend{font-weight:700;padding:0 8px 0 0;font-size:13px}
+label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}
+input[type=color]{width:38px;height:30px;padding:2px;border:1px solid #ccc;background:white;border-radius:4px;cursor:pointer}
+input[type=range]{width:100%;accent-color:#54534b}
+.range-label{display:flex;justify-content:space-between;margin-top:14px}
+output{color:#66645d;font-variant-numeric:tabular-nums}
+select,button{font:inherit;border:1px solid #ccc;background:#fff;color:inherit;border-radius:6px;padding:8px 10px;cursor:pointer}
+button:hover{background:#efeee9}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #555;outline-offset:2px}
+.actions{display:grid;gap:8px;margin-top:24px}.save{background:#292923;color:white;border-color:#292923}.save:hover{background:#44443d}
+.workspace{min-width:0;display:flex;flex-direction:column;padding:18px;gap:14px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.switch{display:flex;gap:4px}.switch button[aria-pressed=true]{background:#292923;color:#fff;border-color:#292923}
+.stage{flex:1;min-height:70vh;display:flex;justify-content:center;align-items:stretch}
+iframe{display:block;width:100%;min-height:70vh;border:1px solid #ccc;background:white;box-shadow:0 5px 20px #2221}
+iframe.phone{width:390px;max-width:100%}
+#status{font-size:12px;min-height:18px}
+@media(max-width:760px){.studio{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #ccc}.workspace{padding:10px}iframe,.stage{min-height:75vh}}
+</style></head><body>
+<div class="studio">
+<aside>
+<h1>Design studio</h1><p>Adjust the homepage live.</p>
+<fieldset><legend>Colors</legend>
+<label>Background <input type="color" id="paper" value="#f2ebcf"></label>
+<label>Text <input type="color" id="ink" value="#a9a95b"></label>
+<label>Secondary text <input type="color" id="muted" value="#b1afa5"></label>
+<label>Dividing lines <input type="color" id="line" value="#c5a226"></label>
+<label>Tile hover <input type="color" id="hover" value="#e5d9ae"></label>
+</fieldset>
+<fieldset><legend>Typography</legend>
+<label>Headings <select id="font"><option value="instrument">Instrument Serif</option><option value="georgia">Georgia</option><option value="sans">Arial</option></select></label>
+<div class="range-label"><span>Tile heading size</span><output id="size-out"></output></div>
+<input aria-label="Tile heading size" type="range" id="size" min="20" max="60" value="35">
+</fieldset>
+<fieldset><legend>Layout</legend>
+<div class="range-label"><span>Portrait column</span><output id="width-out"></output></div>
+<input aria-label="Portrait column width" type="range" id="width" min="25" max="60" value="38">
+<div class="range-label"><span>Tile padding</span><output id="space-out"></output></div>
+<input aria-label="Tile padding" type="range" id="space" min="8" max="48" value="18">
+<div class="range-label"><span>Portrait height</span><output id="height-out"></output></div>
+<input aria-label="Portrait height" type="range" id="height" min="35" max="70" value="55">
+<div class="range-label"><span>Portrait height</span><output id="height-out"></output></div>
+<input aria-label="Portrait height" type="range" id="height" min="35" max="70" value="55">
+<label>Hover motion <input id="motion" type="checkbox" checked></label>
+</fieldset>
+<div class="actions"><button id="reset">Reset to original</button><button class="save" id="export">Download settings</button><button id="import">Load settings</button><input id="settings-file" type="file" accept=".json,application/json" hidden></div>
+<p id="status" role="status"></p>
+</aside>
+<section class="workspace" aria-label="Live preview">
+<div class="toolbar"><strong>Live preview</strong><div class="switch"><button id="desktop" aria-pressed="true">Desktop</button><button id="mobile" aria-pressed="false">Mobile</button></div></div>
+<div class="stage"><iframe id="preview" title="Interactive homepage preview"></iframe></div>
+</section>
+</div>
+<script>
+const base = "\u003c!doctype html>\n\u003chtml lang=\"en\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>Homepage concept\u003c/title>\n\u003clink rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n\u003clink rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n\u003clink href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap\" rel=\"stylesheet\">\n\u003cstyle>\n*{box-sizing:border-box}\n:root{color-scheme:light;--paper:#f8f7f3;--ink:#252521;--muted:#6f6e67;--line:#d9d7d0}\nbody{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}\nheader,footer{display:flex;align-items:center;justify-content:space-between;padding:20px 4.5%;font-size:12px;letter-spacing:.08em}\nheader{border-bottom:1px solid var(--line)}\n.wordmark{font-family:\"Instrument Serif\",Georgia,serif;font-size:23px;letter-spacing:-.04em}\n.edition,footer{color:var(--muted)}\nmain{min-height:calc(100svh - 115px);display:grid;grid-template-columns:34% 66%;padding:0 4.5%}\n.portrait{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:36px 10% 36px 0;border-right:1px solid var(--line)}\n.photo{width:100%;aspect-ratio:3/4;background:linear-gradient(150deg,#ddd9ce,#bcb5a6);display:grid;place-items:center;position:relative;overflow:hidden}\n.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:35% 65%}\n.placeholder{font-family:\"Instrument Serif\",Georgia,serif;font-size:clamp(16px,2vw,28px);font-style:italic;color:#59554b}\n.caption{align-self:flex-start;margin-top:12px;font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}\n.grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}\n.tile{appearance:none;border:0;background:transparent;color:inherit;text-align:left;padding:clamp(20px,3vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:22px;cursor:pointer;transition:background .25s;min-width:0;font:inherit}\n.tile:nth-child(odd){border-right:1px solid var(--line)}\n.tile:nth-child(-n+2){border-bottom:1px solid var(--line)}\n.tile:hover,.tile:focus-visible{background:#eeece5}\n.tile:focus-visible,dialog button:focus-visible{outline:2px solid #48443a;outline-offset:-4px}\n.top,.bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}\n.number,.label{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}\n.top{justify-content:flex-end}\nh2,.tile-title{font:400 clamp(32px,4vw,68px)/1.08 \"Instrument Serif\",Georgia,serif;letter-spacing:-.025em;margin:0 0 12px}\n.tile-title,.description{display:block}\n.description{font-size:clamp(13px,1.1vw,17px);line-height:1.5;color:var(--muted);margin:0;max-width:30ch}\nfooter{border-top:1px solid var(--line)}\ndialog{width:min(480px,90vw);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:30px}\ndialog::backdrop{background:#25252166}\ndialog button{background:transparent;border:1px solid var(--line);padding:10px 16px;cursor:pointer;margin-top:20px}\ndialog p{line-height:1.6;color:var(--muted)}\n@media(max-width:700px){\nmain{grid-template-columns:1fr;padding:0 5%}\n.portrait{border-right:0;border-bottom:1px solid var(--line);padding:24px 0;align-items:flex-start}\n.photo{width:min(58%,240px)}\n.grid{grid-template-rows:auto auto}\n.tile{min-height:180px;padding:18px 12px}\nh2,.tile-title{font-size:clamp(24px,6vw,36px)}\nheader,footer{padding:16px 5%}\n}\n@media(prefers-reduced-motion:reduce){*{transition:none!important}}\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cheader>\u003cspan class=\"wordmark\">Rhianna\u003c/span>\u003cspan class=\"edition\">Personal space\u003c/span>\u003c/header>\n\u003cmain>\n\u003caside class=\"portrait\" aria-label=\"Personal photograph\">\n\u003cdiv class=\"photo\">\u003cimg src=\"portrait.jpeg\" alt=\"Rhianna sitting by a fountain\">\u003c/div>\n\u003cspan class=\"caption\">Portrait\u003c/span>\n\u003c/aside>\n\u003csection class=\"grid\" aria-label=\"Explore sections\">\n\u003cbutton class=\"tile\" data-title=\"Self introduction\" data-copy=\"Your personal introduction will appear here.\">\n\u003cspan>\u003cspan class=\"tile-title\">Self introduction\u003c/span>\u003cspan class=\"description\">A little about me.\u003c/span>\u003c/span>\n\u003c/button>\n\u003cbutton class=\"tile\" data-title=\"Photography\" data-copy=\"Your photography collections will appear here.\">\n\u003cspan>\u003cspan class=\"tile-title\">Photography\u003c/span>\u003cspan class=\"description\">A collection of moments.\u003c/span>\u003c/span>\n\u003c/button>\n\u003cbutton class=\"tile\" data-title=\"Side B\" data-copy=\"A home for your dance clips, artwork, and future writing.\">\n\u003cspan>\u003cspan class=\"tile-title\">Side B\u003c/span>\u003cspan class=\"description\">Dance, art, and other explorations.\u003c/span>\u003c/span>\n\u003c/button>\n\u003cbutton class=\"tile\" data-title=\"Write a letter to me\" data-copy=\"This is a preview of the future letter feature. Sending letters is not enabled yet.\">\n\u003cspan>\u003cspan class=\"tile-title\">Write a letter to me\u003c/span>\u003cspan class=\"description\">Leave a personal note.\u003c/span>\u003c/span>\n\u003c/button>\n\u003c/section>\n\u003c/main>\n\u003cfooter>\u003cspan>\u00a9 Rhianna\u003c/span>\u003cspan>Homepage concept\u003c/span>\u003c/footer>\n\u003cdialog id=\"preview\" aria-labelledby=\"preview-title\">\u003ch2 id=\"preview-title\">\u003c/h2>\u003cp id=\"preview-copy\">\u003c/p>\u003cform method=\"dialog\">\u003cbutton>Close\u003c/button>\u003c/form>\u003c/dialog>\n\u003cscript>\nconst preview=document.getElementById('preview');\ndocument.querySelectorAll('.tile').forEach(tile=>tile.addEventListener('click',()=>{\n document.getElementById('preview-title').textContent=tile.dataset.title;\n document.getElementById('preview-copy').textContent=tile.dataset.copy;\n preview.showModal();\n}));\n\u003c/script>\n\u003c/body>\n\u003c/html>\n";
+const frame=document.getElementById('preview');
+const ids=['paper','ink','muted','line','hover','font','size','width','space','height','motion'];
+const el=id=>document.getElementById(id);
+const defaults=Object.fromEntries(ids.map(id=>[id,el(id).type==='checkbox'?el(id).checked:el(id).value]));
+function settings(){return Object.fromEntries(ids.map(id=>[id,el(id).type==='checkbox'?el(id).checked:el(id).value]));}
+function apply(){
+ const v=settings();
+ el('size-out').value=v.size+' px';el('width-out').value=v.width+'%';el('space-out').value=v.space+' px';el('height-out').value=v.height+' svh';el('height-out').value=v.height+' svh';
+ const doc=frame.contentDocument;if(!doc||!doc.head)return;
+ let style=doc.getElementById('studio-overrides');
+ if(!style){style=doc.createElement('style');style.id='studio-overrides';doc.head.appendChild(style);}
+ const fonts={instrument:'"Instrument Serif", Georgia, serif',georgia:'Georgia, serif',sans:'Arial, Helvetica, sans-serif'};
+ style.textContent=`
+ .photo{height:min(${v.height}svh,calc(100svh - 190px))}
+ :root{--paper:${v.paper};--ink:${v.ink};--muted:${v.muted};--line:${v.line}}
+ h2,.tile-title,.wordmark,.placeholder{font-family:${fonts[v.font]}}
+ h2,.tile-title{font-size:clamp(24px,4vw,${v.size}px)}
+ .tile{justify-content:flex-end}
+ .tile:hover,.tile:focus-visible{background:${v.hover}}
+ @media(min-width:701px){main{grid-template-columns:${v.width}% ${100-Number(v.width)}%}.tile{padding:${v.space}px}}
+ ${v.motion?'':'.tile{transition:none!important}'}
+ `;
+}
+frame.addEventListener('load',apply);
+frame.srcdoc=base;
+ids.forEach(id=>el(id).addEventListener('input',apply));
+el('reset').onclick=()=>{ids.forEach(id=>{if(el(id).type==='checkbox')el(id).checked=defaults[id];else el(id).value=defaults[id];});apply();el('status').textContent='Original settings restored.';};
+function view(mobile){frame.classList.toggle('phone',mobile);el('desktop').setAttribute('aria-pressed',String(!mobile));el('mobile').setAttribute('aria-pressed',String(mobile));}
+el('desktop').onclick=()=>view(false);el('mobile').onclick=()=>view(true);
+el('import').onclick=()=>el('settings-file').click();
+el('settings-file').onchange=async event=>{
+ const file=event.target.files[0];if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  ids.forEach(id=>{
+   const control=el(id),value=data[id];
+   if(control.type==='checkbox'){if(typeof value==='boolean')control.checked=value;}
+   else if(typeof value==='string'){
+    if(control.tagName==='SELECT'&&!Array.from(control.options).some(o=>o.value===value))return;
+    control.value=value;
+   }
+  });
+  apply();el('status').textContent='Settings loaded.';
+ }catch{el('status').textContent='Could not read that settings file.';}
+ event.target.value='';
+};
+el('export').onclick=()=>{
+ const blob=new Blob([JSON.stringify(settings(),null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='homepage-design-settings.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ el('status').textContent='Settings exported as JSON.';
+};
+</script></body></html>

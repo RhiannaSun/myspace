@@ -1,0 +1,17 @@
+---
+import '../styles/site.css';
+export function getStaticPaths() {
+  return [
+    {params:{section:'about'},props:{title:'Self introduction',text:'A personal introduction is coming soon.'}},
+    {params:{section:'photography'},props:{title:'Photography',text:'Photography collections are coming soon.'}},
+    {params:{section:'side-b'},props:{title:'Side B',text:'Dance, artwork, and other creative projects are coming soon.'}},
+    {params:{section:'letters'},props:{title:'Write a letter to me',text:'The letter feature is planned for a future update. Sending letters is not available yet.'}}
+  ];
+}
+const {title,text}=Astro.props;
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title} — Rhianna</title></head>
+<body><header><a class="wordmark" href="/">Rhianna</a><span class="edition">Personal space</span></header>
+<main class="content"><a class="back" href="/">← Home</a><h1>{title}</h1><p>{text}</p></main>
+<footer>© {new Date().getFullYear()} Rhianna</footer></body></html>

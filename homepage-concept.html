@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homepage concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f8f7f3;--ink:#252521;--muted:#6f6e67;--line:#d9d7d0}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:20px 4.5%;font-size:12px;letter-spacing:.08em}
+header{border-bottom:1px solid var(--line)}
+.wordmark{font-family:"Instrument Serif",Georgia,serif;font-size:23px;letter-spacing:-.04em}
+.edition,footer{color:var(--muted)}
+main{min-height:calc(100svh - 115px);display:grid;grid-template-columns:38% 62%;padding:0 4.5%}
+.portrait{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:36px 10% 36px 0;border-right:1px solid var(--line)}
+.photo{width:100%;aspect-ratio:3/4;background:linear-gradient(150deg,#ddd9ce,#bcb5a6);display:grid;place-items:center;position:relative;overflow:hidden}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:35% 65%}
+.placeholder{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(16px,2vw,28px);font-style:italic;color:#59554b}
+.caption{align-self:flex-start;margin-top:12px;font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.tile{appearance:none;border:0;background:transparent;color:inherit;text-align:left;padding:clamp(20px,3vw,48px);display:flex;flex-direction:column;justify-content:flex-end;gap:22px;cursor:pointer;transition:background .25s;min-width:0;font:inherit}
+.tile:nth-child(odd){border-right:1px solid var(--line)}
+.tile:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.tile:hover,.tile:focus-visible{background:#eeece5}
+.tile:focus-visible,dialog button:focus-visible{outline:2px solid #48443a;outline-offset:-4px}
+.top,.bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.number,.label{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.top{justify-content:flex-end}
+h2,.tile-title{font:400 clamp(32px,4vw,68px)/1.08 "Instrument Serif",Georgia,serif;letter-spacing:-.025em;margin:0 0 12px}
+.tile-title,.description{display:block}
+.description{font-size:clamp(13px,1.1vw,17px);line-height:1.5;color:var(--muted);margin:0;max-width:30ch}
+footer{border-top:1px solid var(--line)}
+dialog{width:min(480px,90vw);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:30px}
+dialog::backdrop{background:#25252166}
+dialog button{background:transparent;border:1px solid var(--line);padding:10px 16px;cursor:pointer;margin-top:20px}
+dialog p{line-height:1.6;color:var(--muted)}
+@media(max-width:700px){
+main{grid-template-columns:1fr;padding:0 5%}
+.portrait{border-right:0;border-bottom:1px solid var(--line);padding:24px 0;align-items:flex-start}
+.photo{width:min(58%,240px)}
+.grid{grid-template-rows:auto auto}
+.tile{min-height:180px;padding:18px 12px}
+h2,.tile-title{font-size:clamp(24px,6vw,36px)}
+header,footer{padding:16px 5%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><span class="wordmark">Rhianna</span><span class="edition">Personal space</span></header>
+<main>
+<aside class="portrait" aria-label="Personal photograph">
+<div class="photo"><img src="portrait.jpeg" alt="Rhianna sitting by a fountain"></div>
+<span class="caption">Portrait</span>
+</aside>
+<section class="grid" aria-label="Explore sections">
+<button class="tile" data-title="Self introduction" data-copy="Your personal introduction will appear here.">
+<span><span class="tile-title">Self introduction</span><span class="description">A little about me.</span></span>
+</button>
+<button class="tile" data-title="Photography" data-copy="Your photography collections will appear here.">
+<span><span class="tile-title">Photography</span><span class="description">A collection of moments.</span></span>
+</button>
+<button class="tile" data-title="Side B" data-copy="A home for your dance clips, artwork, and future writing.">
+<span><span class="tile-title">Side B</span><span class="description">Dance, art, and other explorations.</span></span>
+</button>
+<button class="tile" data-title="Write a letter to me" data-copy="This is a preview of the future letter feature. Sending letters is not enabled yet.">
+<span><span class="tile-title">Write a letter to me</span><span class="description">Leave a personal note.</span></span>
+</button>
+</section>
+</main>
+<footer><span>© Rhianna</span><span>Homepage concept</span></footer>
+<dialog id="preview" aria-labelledby="preview-title"><h2 id="preview-title"></h2><p id="preview-copy"></p><form method="dialog"><button>Close</button></form></dialog>
+<script>
+const preview=document.getElementById('preview');
+document.querySelectorAll('.tile').forEach(tile=>tile.addEventListener('click',()=>{
+ document.getElementById('preview-title').textContent=tile.dataset.title;
+ document.getElementById('preview-copy').textContent=tile.dataset.copy;
+ preview.showModal();
+}));
+</script>
+</body>
+</html>

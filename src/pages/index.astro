@@ -1,0 +1,22 @@
+---
+import '../styles/site.css';
+const tiles = [
+  {title:'Self introduction', description:'A little about me.', href:'/about'},
+  {title:'Photography', description:'A collection of moments.', href:'/photography'},
+  {title:'Side B', description:'Dance, art, and other explorations.', href:'/side-b'},
+  {title:'Write a letter to me', description:'Leave a personal note.', href:'/letters'}
+];
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Rhianna — Personal space</title></head>
+<body class="home-page">
+<header><a class="wordmark" href="/">Rhianna</a><span class="edition">Personal space</span></header>
+<main class="home">
+<aside class="portrait"><div class="photo"><img src="/portrait.jpeg" alt="Rhianna sitting by a fountain" /></div><span class="caption">Portrait</span></aside>
+<nav class="grid" aria-label="Explore sections">
+{tiles.map(tile => <a class="tile" href={tile.href}><span><h2>{tile.title}</h2><p class="description">{tile.description}</p></span></a>)}
+</nav>
+</main>
+<footer><span>© {new Date().getFullYear()} Rhianna</span><span>Personal space</span></footer>
+</body></html>
