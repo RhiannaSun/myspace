@@ -29,7 +29,7 @@ main{min-height:0;display:grid;grid-template-columns:minmax(190px,24%) minmax(40
 .month:hover{color:#6e7159}.month[aria-current=true]{color:var(--selected);font-weight:600}
 .month[aria-current=true]:before{background:var(--selected);transform:translateY(-50%) scale(1.45);box-shadow:0 0 0 4px #62674418}
 .month:focus-visible{outline:1px solid var(--olive);outline-offset:-2px}
-.year-divider{position:relative;z-index:1;flex:none;height:24px;display:flex;align-items:center;justify-content:center;background:var(--paper);color:#777967;font:13px "Instrument Serif",Georgia,serif;letter-spacing:.06em}
+.year{position:absolute;top:23px;left:0;font:12px "Instrument Serif",Georgia,serif;color:#777967}
 .gallery-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px clamp(22px,4vw,64px);overflow:hidden}
 .gallery-heading{width:100%;display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px}
 h1{font:29px "Instrument Serif",Georgia,serif;font-weight:400;color:#424738;margin:0}
@@ -85,7 +85,7 @@ dialog::backdrop{background:#282a2290}
 <body>
 <header><a class="brand" href="#">Rhianna</a><span class="page-label">Photography archive · concept</span></header>
 <main>
-<aside class="timeline-panel" aria-label="Choose a month"><span class="eyebrow">Timeline</span><div class="timeline-scroll" id="timeline-scroll"><div class="months" id="months"></div></div></aside>
+<aside class="timeline-panel" aria-label="Choose a month"><span class="eyebrow">Timeline</span><span class="year">2026</span><div class="timeline-scroll" id="timeline-scroll"><div class="months" id="months"></div></div></aside>
 <section class="gallery-panel" aria-label="Selected month photo gallery">
 <div class="gallery-heading"><h1>Photography</h1><span class="month-caption" id="month-caption"></span></div>
 <div class="photo-stack" id="photo-stack" tabindex="0" aria-label="Scroll up or down to browse photos">
@@ -109,31 +109,29 @@ dialog::backdrop{background:#282a2290}
 <dialog id="photo-dialog"><div class="modal-image photo-art" id="modal-image"></div><button class="modal-close" id="modal-close">Close</button></dialog>
 <script>
 const monthNames=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-const years=[2024,2025,2026];
-const timeline=years.flatMap(year=>monthNames.map(month=>({month,year})));
 const places=[
  {name:'Cornwall Coast',lat:50.1,lng:-5.5,scene:'coast',color:'#7d9184'},
  {name:'Old Town',lat:48.9,lng:2.3,scene:'city',color:'#a58c67'},
  {name:'Pine Forest',lat:46.8,lng:8.2,scene:'forest',color:'#637456'},
  {name:'Quiet Water',lat:37.8,lng:-122.4,scene:'water',color:'#6f8d88'}
 ];
-const galleryData=timeline.map((entry,mi)=>Array.from({length:4},(_,i)=>{
- const place=places[(mi+i)%places.length];return {place,scene:place.scene,title:[place.name,'After the rain','Late afternoon','A quiet walk'][i],date:entry.month+' · '+entry.year,index:i+1};
+const galleryData=monthNames.map((month,mi)=>Array.from({length:4},(_,i)=>{
+ const place=places[(mi+i)%places.length];return {place,scene:place.scene,title:[place.name,'After the rain','Late afternoon','A quiet walk'][i],date:month+' · 2026',index:i+1};
 }));
-let selectedMonth=33,selectedPhoto=0,dragging=false,startX=0,baseRotation=0,rotation=0,dragged=false;
+let selectedMonth=9,selectedPhoto=0,dragging=false,startX=0,baseRotation=0,rotation=0,dragged=false;
 const $=id=>document.getElementById(id);
 const months=$('months');
-timeline.forEach((entry,i)=>{if(i%12===0){const y=document.createElement('div');y.className='year-divider';y.textContent=entry.year;months.append(y)}const b=document.createElement('button');b.className='month';b.textContent=entry.month;b.type='button';b.setAttribute('aria-label',entry.month+' '+entry.year);b.onmouseenter=()=>selectMonth(i);b.onclick=()=>selectMonth(i);months.append(b)});
+monthNames.forEach((m,i)=>{const b=document.createElement('button');b.className='month';b.textContent=m;b.type='button';b.setAttribute('aria-label',m+' 2026');b.onclick=()=>selectMonth(i);months.append(b)});
 function current(){return galleryData[selectedMonth][selectedPhoto]}
 function longitude(){const value=(((-rotation%360)+360)%360);return value>180?value-360:value}
 function setGlobe(item,smooth=true){const lng=item.place.lng,lat=item.place.lat;rotation=-lng;const layer=$('land-layer');layer.style.transition=smooth?'transform .65s cubic-bezier(.2,.7,.2,1)':'none';layer.style.transform='rotateY('+rotation+'deg) rotateX('+(-lat*.16)+'deg)';$('marker').style.left=(50+lng/3.6)+'%';$('marker').style.top=(50-lat/1.8)+'%';$('location-name').textContent=item.place.name;$('location-coords').textContent=Math.abs(lat).toFixed(1)+'° '+(lat<0?'S':'N')+' · '+Math.abs(lng).toFixed(1)+'° '+(lng<0?'W':'E')}
-function paint(direction){const item=current(),entry=timeline[selectedMonth];const active=$('active-photo'),art=active.querySelector('.photo-art');active.classList.add('changing');window.setTimeout(()=>{art.className='photo-art '+item.scene;$('place-tag').textContent=item.place.name;$('photo-title').textContent=item.title;$('photo-date').textContent=item.date+' · '+String(selectedPhoto+1).padStart(2,'0')+' / 04';$('month-caption').textContent=entry.month+' '+entry.year;const prev=galleryData[selectedMonth][(selectedPhoto+3)%4],next=galleryData[selectedMonth][(selectedPhoto+1)%4];$('prev-photo').className='neighbor photo-art '+prev.scene;$('next-photo').className='neighbor photo-art '+next.scene;$('prev-photo').setAttribute('aria-label','Previous photo: '+prev.title);$('next-photo').setAttribute('aria-label','Next photo: '+next.title);$('months').querySelectorAll('.month').forEach((b,i)=>{if(i===selectedMonth)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});setGlobe(item);active.classList.remove('changing');},130)}
-function selectMonth(i){selectedMonth=i;selectedPhoto=0;paint();const button=$('months').querySelectorAll('.month')[i],scroller=$('timeline-scroll');if(button.offsetTop<scroller.scrollTop||button.offsetTop+button.offsetHeight>scroller.scrollTop+scroller.clientHeight)scroller.scrollTop=button.offsetTop-scroller.clientHeight/2+button.offsetHeight/2}
+function paint(direction){const item=current(),stack=$('photo-stack');const active=$('active-photo'),art=active.querySelector('.photo-art');active.classList.add('changing');window.setTimeout(()=>{art.className='photo-art '+item.scene;$('place-tag').textContent=item.place.name;$('photo-title').textContent=item.title;$('photo-date').textContent=item.date+' · '+String(selectedPhoto+1).padStart(2,'0')+' / 04';$('month-caption').textContent=monthNames[selectedMonth]+' 2026';const prev=galleryData[selectedMonth][(selectedPhoto+3)%4],next=galleryData[selectedMonth][(selectedPhoto+1)%4];$('prev-photo').className='neighbor photo-art '+prev.scene;$('next-photo').className='neighbor photo-art '+next.scene;$('prev-photo').setAttribute('aria-label','Previous photo: '+prev.title);$('next-photo').setAttribute('aria-label','Next photo: '+next.title);$('months').querySelectorAll('.month').forEach((b,i)=>{if(i===selectedMonth)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});setGlobe(item);active.classList.remove('changing');},130)}
+function selectMonth(i){selectedMonth=i;selectedPhoto=0;paint()}
 function stepPhoto(n){selectedPhoto=(selectedPhoto+n+4)%4;paint(n)}
 $('prev-photo').onclick=()=>stepPhoto(-1);$('next-photo').onclick=()=>stepPhoto(1);$('active-photo').onclick=()=>{$('modal-image').className='modal-image photo-art '+current().scene;$('photo-dialog').showModal()};$('modal-close').onclick=()=>$('photo-dialog').close();$('photo-dialog').onclick=e=>{if(e.target===$('photo-dialog'))$('photo-dialog').close()};
 $('photo-stack').addEventListener('wheel',e=>{e.preventDefault();stepPhoto(e.deltaY>0?1:-1)},{passive:false});$('photo-stack').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();stepPhoto(1)}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();stepPhoto(-1)}});
 const earth=$('earth');earth.addEventListener('pointerdown',e=>{dragging=true;dragged=false;startX=e.clientX;baseRotation=rotation;earth.classList.add('dragging');earth.setPointerCapture(e.pointerId)});earth.addEventListener('pointermove',e=>{if(!dragging)return;const delta=(e.clientX-startX)*.65;if(Math.abs(delta)>4)dragged=true;rotation=baseRotation+delta;$('land-layer').style.transform='rotateY('+rotation+'deg)';$('marker').style.left=(50+longitude()/3.6)+'%'});earth.addEventListener('pointerup',()=>{if(!dragging)return;dragging=false;earth.classList.remove('dragging');if(dragged){const lng=longitude();let best=0,dist=999;galleryData[selectedMonth].forEach((p,i)=>{const d=Math.abs(((p.place.lng-lng+540)%360)-180);if(d<dist){dist=d;best=i}});selectedPhoto=best;paint()}else stepPhoto(1)});earth.addEventListener('pointercancel',()=>{dragging=false;earth.classList.remove('dragging')});
-paint();const timelineScroll=$('timeline-scroll'),initialMonth=$('months').querySelectorAll('.month')[24];timelineScroll.scrollTop=initialMonth.offsetTop-24;
+paint();
 </script>
 </body>
 </html>
