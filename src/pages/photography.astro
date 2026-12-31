@@ -1,0 +1,188 @@
+---
+import '../styles/photography.css';
+
+const blobRoot = 'https://am4xqqn2kjjdyoh4.public.blob.vercel-storage.com/photos/new-mexico';
+const photoRecords = [
+  ['nm-2026-01.jpg', '26 Dec 2026 · 16:14'],
+  ['nm-2026-02.jpg', '27 Dec 2026 · 11:20'],
+  ['nm-2026-03.jpg', '27 Dec 2026 · 11:20'],
+  ['nm-2026-04.jpg', '27 Dec 2026 · 12:25'],
+  ['nm-2026-05.jpg', '27 Dec 2026 · 12:25'],
+  ['nm-2026-06.jpg', '27 Dec 2026 · 12:25'],
+  ['nm-2026-07.jpg', '27 Dec 2026 · 13:58'],
+  ['nm-2026-08.jpg', '28 Dec 2026 · 11:37'],
+].map(([file, date], index) => ({
+  url: `${blobRoot}/${file}`,
+  date,
+  title: `New Mexico · Photo ${String(index + 1).padStart(2, '0')}`,
+  location: 'New Mexico',
+}));
+const years = [2024, 2025, 2026];
+const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Rhianna’s photography archive." />
+  <title>Photography · Rhianna</title>
+</head>
+<body>
+  <header><a class="brand" href="/">Rhianna</a><span class="page-label">Photography archive</span></header>
+  <main>
+    <aside class="timeline-panel" aria-label="Choose a month">
+      <span class="eyebrow">Timeline</span>
+      <div class="timeline-scroll" id="timeline-scroll"><div class="months" id="months">
+        {years.map((year) => <Fragment>
+          <div class="year-divider">{year}</div>
+          {months.map((month) => {
+            const hasPhotos = year === 2026 && month === 'DEC';
+            return <button class="month" type="button" data-year={year} data-month={month} disabled={!hasPhotos} aria-current={hasPhotos ? 'true' : undefined} aria-label={`${month} ${year}${hasPhotos ? ', photos available' : ', no photos yet'}`}>{month}</button>;
+          })}
+        </Fragment>)}
+      </div></div>
+    </aside>
+    <section class="gallery-panel" aria-label="Selected month photo gallery">
+      <div class="gallery-heading"><h1>Photography</h1><span class="month-caption" id="month-caption">DEC 2026</span></div>
+      <div class="photo-stack" id="photo-stack" tabindex="0" aria-label="Scroll up or down to browse photos">
+        <button class="neighbor photo-art" id="prev-photo" type="button" aria-label="Previous photo"></button>
+        <button class="active-photo" id="active-photo" type="button" aria-label="Open selected photo">
+          <span class="photo-art"><img id="active-image" src={photoRecords[0].url} alt={photoRecords[0].title} fetchpriority="high" /></span>
+          <span class="place-tag" id="place-tag">New Mexico</span>
+        </button>
+        <button class="neighbor photo-art" id="next-photo" type="button" aria-label="Next photo"></button>
+      </div>
+      <div class="photo-caption"><strong id="photo-title">New Mexico</strong><span id="photo-date">26 Dec 2026 · 16:14 · 01 / 08</span></div>
+      <span class="scroll-note">Scroll through this month</span>
+    </section>
+    <aside class="earth-panel" aria-label="Explore photo locations on the globe">
+      <span class="eyebrow earth-heading">Location · drag to rotate</span>
+      <div class="earth" id="earth-stage"><div class="earth-fallback" aria-hidden="true"></div><div id="earth-globe" aria-label="Interactive globe"></div></div>
+      <div class="location"><strong id="location-name">New Mexico</strong><span id="location-coords">Trip-level location · approximate</span></div>
+      <span class="earth-hint" id="earth-hint">Rotate to New Mexico · select the marker</span>
+    </aside>
+  </main>
+  <dialog id="photo-dialog"><div class="modal-image photo-art"><img id="modal-image" src={photoRecords[0].url} alt={photoRecords[0].title} /></div><button class="modal-close" id="modal-close" type="button">Close</button></dialog>
+  <script type="application/json" id="photo-data" set:html={JSON.stringify(photoRecords)}></script>
+  <script>
+    import Globe from 'globe.gl';
+    import { geoEquirectangular, geoGraticule10, geoPath } from 'd3-geo';
+    import { feature } from 'topojson-client';
+    import worldData from 'world-atlas/countries-110m.json';
+
+    const photos = JSON.parse(document.querySelector('#photo-data').textContent);
+    const monthButtons = [...document.querySelectorAll('.month')];
+    let currentPhoto = 0;
+    let lastScroll = 0;
+    let photoTimer;
+    const $ = (selector) => document.querySelector(selector);
+
+    function updatePhoto(index, animate = true) {
+      const items = photos;
+      currentPhoto = (index + items.length) % items.length;
+      const photo = items[currentPhoto];
+      const active = $('#active-photo');
+      const image = $('#active-image');
+      if (animate) active.classList.add('changing');
+      clearTimeout(photoTimer);
+      photoTimer = window.setTimeout(() => {
+        image.src = photo.url;
+        image.alt = photo.title;
+        $('#modal-image').src = photo.url;
+        $('#modal-image').alt = photo.title;
+        $('#place-tag').textContent = photo.location;
+        $('#photo-title').textContent = photo.location;
+        $('#photo-date').textContent = `${photo.date} · ${String(currentPhoto + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+        const prev = items[(currentPhoto + items.length - 1) % items.length];
+        const next = items[(currentPhoto + 1) % items.length];
+        const prevImage = document.createElement('img');
+        prevImage.src = prev.url;
+        prevImage.alt = '';
+        const nextImage = document.createElement('img');
+        nextImage.src = next.url;
+        nextImage.alt = '';
+        const prevButton = $('#prev-photo');
+        const nextButton = $('#next-photo');
+        prevButton.replaceChildren(prevImage);
+        nextButton.replaceChildren(nextImage);
+        prevButton.setAttribute('aria-label', `Previous photo: ${prev.title}`);
+        nextButton.setAttribute('aria-label', `Next photo: ${next.title}`);
+        active.classList.remove('changing');
+      }, animate ? 110 : 0);
+    }
+
+    function selectMonth(button) {
+      if (button.disabled) return;
+      monthButtons.forEach((entry) => entry.removeAttribute('aria-current'));
+      button.setAttribute('aria-current', 'true');
+      $('#month-caption').textContent = `${button.dataset.month} ${button.dataset.year}`;
+      updatePhoto(0);
+    }
+
+    monthButtons.forEach((button) => {
+      if (button.disabled) return;
+      button.addEventListener('pointerenter', () => selectMonth(button));
+      button.addEventListener('click', () => selectMonth(button));
+    });
+
+    function stepPhoto(delta) { updatePhoto(currentPhoto + delta); }
+    $('#prev-photo').addEventListener('click', () => stepPhoto(-1));
+    $('#next-photo').addEventListener('click', () => stepPhoto(1));
+    $('#photo-stack').addEventListener('wheel', (event) => {
+      event.preventDefault();
+      const now = Date.now();
+      if (now - lastScroll < 260) return;
+      lastScroll = now;
+      stepPhoto(event.deltaY > 0 ? 1 : -1);
+    }, { passive: false });
+    $('#photo-stack').addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') { event.preventDefault(); stepPhoto(1); }
+      if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') { event.preventDefault(); stepPhoto(-1); }
+    });
+    const dialog = $('#photo-dialog');
+    $('#active-photo').addEventListener('click', () => dialog.showModal());
+    $('#modal-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+
+    const newMexico = { lat: 34.5, lng: -106.0, label: 'New Mexico · approximate trip region' };
+    const land = feature(worldData, worldData.objects.countries);
+    const width = 1024;
+    const height = 512;
+    const projection = geoEquirectangular().scale(width / (2 * Math.PI)).translate([width / 2, height / 2]);
+    const path = geoPath(projection);
+    const mapSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="${width}" height="${height}" fill="#ebe5d2"/><path d="${path(geoGraticule10())}" fill="none" stroke="#b7b19b" stroke-width="1"/><path d="${path(land)}" fill="#c9c5ad" stroke="#9f9b86" stroke-width="1.2"/></svg>`;
+    const stage = $('#earth-stage');
+    const globeHolder = $('#earth-globe');
+    stage.querySelector('.earth-fallback').style.backgroundImage = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(mapSvg)}")`;
+    const globe = new Globe(globeHolder)
+      .globeImageUrl(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(mapSvg)}`)
+      .backgroundColor('rgba(0,0,0,0)')
+      .showAtmosphere(false)
+      .showGraticules(false)
+      .pointsData([newMexico])
+      .pointLat('lat')
+      .pointLng('lng')
+      .pointAltitude(0.015)
+      .pointRadius(0.34)
+      .pointColor(() => '#343b2c')
+      .pointLabel('label')
+      .onPointHover((point) => { stage.style.cursor = point ? 'pointer' : 'grab'; })
+      .onPointClick(() => updatePhoto(0));
+    globe.controls().autoRotate = false;
+    globe.controls().enableZoom = false;
+    globe.controls().enableDamping = true;
+    globe.pointOfView({ lat: newMexico.lat, lng: newMexico.lng, altitude: 1.8 }, 0);
+    const resizeObserver = new ResizeObserver(() => {
+      const size = Math.min(globeHolder.clientWidth, globeHolder.clientHeight);
+      if (size > 0) globe.width(size).height(size);
+    });
+    resizeObserver.observe(globeHolder);
+    requestAnimationFrame(() => stage.classList.add('is-ready'));
+    const scroller = $('#timeline-scroll');
+    const december = monthButtons.find((button) => button.dataset.year === '2026' && button.dataset.month === 'DEC');
+    scroller.scrollTop = december.offsetTop - 24;
+    updatePhoto(0, false);
+  </script>
+</body>
+</html>

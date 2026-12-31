@@ -41,6 +41,7 @@ h1{font:29px "Instrument Serif",Georgia,serif;font-weight:400;color:#424738;marg
 .active-photo{position:relative;width:100%;height:58%;flex:none;overflow:hidden;box-shadow:0 12px 30px #3d382014;cursor:zoom-in;transition:opacity .28s,transform .28s}
 .active-photo.changing{opacity:.35;transform:translateY(5px) scale(.985)}
 .photo-art{position:absolute;inset:0;overflow:hidden}
+.photo-art img{display:block;width:100%;height:100%;object-fit:cover}
 .coast{background:linear-gradient(180deg,#ddd8c8 0 36%,#b9c1b7 37% 43%,#839a98 44% 69%,#b9a783 70% 100%)}
 .coast:before{content:"";position:absolute;left:34%;right:-8%;bottom:15%;height:51%;background:linear-gradient(145deg,#8a8966,#62694e 44%,#b29d73);clip-path:polygon(0 75%,18% 46%,30% 55%,47% 18%,62% 38%,82% 4%,100% 18%,100% 100%,0 100%)}
 .coast:after{content:"";position:absolute;left:8%;top:28%;width:50%;height:5%;background:#eee5d3aa;filter:blur(12px)}
@@ -111,29 +112,34 @@ dialog::backdrop{background:#282a2290}
 const monthNames=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 const years=[2024,2025,2026];
 const timeline=years.flatMap(year=>monthNames.map(month=>({month,year})));
-const places=[
- {name:'Cornwall Coast',lat:50.1,lng:-5.5,scene:'coast',color:'#7d9184'},
- {name:'Old Town',lat:48.9,lng:2.3,scene:'city',color:'#a58c67'},
- {name:'Pine Forest',lat:46.8,lng:8.2,scene:'forest',color:'#637456'},
- {name:'Quiet Water',lat:37.8,lng:-122.4,scene:'water',color:'#6f8d88'}
-];
-const galleryData=timeline.map((entry,mi)=>Array.from({length:4},(_,i)=>{
- const place=places[(mi+i)%places.length];return {place,scene:place.scene,title:[place.name,'After the rain','Late afternoon','A quiet walk'][i],date:entry.month+' · '+entry.year,index:i+1};
-}));
-let selectedMonth=33,selectedPhoto=0,dragging=false,startX=0,baseRotation=0,rotation=0,dragged=false;
+const place={name:'New Mexico',lat:34.5,lng:-106.0};
+const photos=[
+ {url:'https://am4xqqn2kjjdyoh4.public.blob.vercel-storage.com/photos/new-mexico/nm-2026-01.jpg',date:'26 DEC 2026 · 16:14'},
+ {url:'https://am4xqqn2kjjdyoh4.public.blob.vercel-storage.com/photos/new-mexico/nm-2026-02.jpg',date:'27 DEC 2026 · 11:20'},
+ {url:'https://am4xqqn2kjjdyoh4.public.blob.vercel-storage.com/photos/new-mexico/nm-2026-03.jpg',date:'27 DEC 2026 · 11:20'},
+ {url:'https://am4xqqn2kjjdyoh4.public.blob.vercel-storage.com/photos/new-mexico/nm-2026-04.jpg',date:'27 DEC 2026 · 12:25'},
+ {url:'https://am4xqqn2kjjdyoh4.public.blob.vercel-storage.com/photos/new-mexico/nm-2026-05.jpg',date:'27 DEC 2026 · 12:25'},
+ {url:'https://am4xqqn2kjjdyoh4.public.blob.vercel-storage.com/photos/new-mexico/nm-2026-06.jpg',date:'27 DEC 2026 · 12:25'},
+ {url:'https://am4xqqn2kjjdyoh4.public.blob.vercel-storage.com/photos/new-mexico/nm-2026-07.jpg',date:'27 DEC 2026 · 13:58'},
+ {url:'https://am4xqqn2kjjdyoh4.public.blob.vercel-storage.com/photos/new-mexico/nm-2026-08.jpg',date:'28 DEC 2026 · 11:37'}
+].map((photo,index)=>({...photo,place,title:'New Mexico · Photo '+String(index+1).padStart(2,'0')}));
+const galleryData=timeline.map(entry=>entry.year===2026&&entry.month==='DEC'?photos:[]);
+let selectedMonth=35,selectedPhoto=0,dragging=false,startX=0,baseRotation=0,rotation=0,dragged=false,swapTimer;
 const $=id=>document.getElementById(id);
 const months=$('months');
-timeline.forEach((entry,i)=>{if(i%12===0){const y=document.createElement('div');y.className='year-divider';y.textContent=entry.year;months.append(y)}const b=document.createElement('button');b.className='month';b.textContent=entry.month;b.type='button';b.setAttribute('aria-label',entry.month+' '+entry.year);b.onmouseenter=()=>selectMonth(i);b.onclick=()=>selectMonth(i);months.append(b)});
+timeline.forEach((entry,i)=>{if(i%12===0){const y=document.createElement('div');y.className='year-divider';y.textContent=entry.year;months.append(y)}const b=document.createElement('button');b.className='month';b.textContent=entry.month;b.type='button';b.setAttribute('aria-label',entry.month+' '+entry.year);b.disabled=!galleryData[i].length;if(!b.disabled){b.onmouseenter=()=>selectMonth(i);b.onclick=()=>selectMonth(i)}months.append(b)});
 function current(){return galleryData[selectedMonth][selectedPhoto]}
 function longitude(){const value=(((-rotation%360)+360)%360);return value>180?value-360:value}
-function setGlobe(item,smooth=true){const lng=item.place.lng,lat=item.place.lat;rotation=-lng;const layer=$('land-layer');layer.style.transition=smooth?'transform .65s cubic-bezier(.2,.7,.2,1)':'none';layer.style.transform='rotateY('+rotation+'deg) rotateX('+(-lat*.16)+'deg)';$('marker').style.left=(50+lng/3.6)+'%';$('marker').style.top=(50-lat/1.8)+'%';$('location-name').textContent=item.place.name;$('location-coords').textContent=Math.abs(lat).toFixed(1)+'° '+(lat<0?'S':'N')+' · '+Math.abs(lng).toFixed(1)+'° '+(lng<0?'W':'E')}
-function paint(direction){const item=current(),entry=timeline[selectedMonth];const active=$('active-photo'),art=active.querySelector('.photo-art');active.classList.add('changing');window.setTimeout(()=>{art.className='photo-art '+item.scene;$('place-tag').textContent=item.place.name;$('photo-title').textContent=item.title;$('photo-date').textContent=item.date+' · '+String(selectedPhoto+1).padStart(2,'0')+' / 04';$('month-caption').textContent=entry.month+' '+entry.year;const prev=galleryData[selectedMonth][(selectedPhoto+3)%4],next=galleryData[selectedMonth][(selectedPhoto+1)%4];$('prev-photo').className='neighbor photo-art '+prev.scene;$('next-photo').className='neighbor photo-art '+next.scene;$('prev-photo').setAttribute('aria-label','Previous photo: '+prev.title);$('next-photo').setAttribute('aria-label','Next photo: '+next.title);$('months').querySelectorAll('.month').forEach((b,i)=>{if(i===selectedMonth)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});setGlobe(item);active.classList.remove('changing');},130)}
-function selectMonth(i){selectedMonth=i;selectedPhoto=0;paint();const button=$('months').querySelectorAll('.month')[i],scroller=$('timeline-scroll');if(button.offsetTop<scroller.scrollTop||button.offsetTop+button.offsetHeight>scroller.scrollTop+scroller.clientHeight)scroller.scrollTop=button.offsetTop-scroller.clientHeight/2+button.offsetHeight/2}
-function stepPhoto(n){selectedPhoto=(selectedPhoto+n+4)%4;paint(n)}
-$('prev-photo').onclick=()=>stepPhoto(-1);$('next-photo').onclick=()=>stepPhoto(1);$('active-photo').onclick=()=>{$('modal-image').className='modal-image photo-art '+current().scene;$('photo-dialog').showModal()};$('modal-close').onclick=()=>$('photo-dialog').close();$('photo-dialog').onclick=e=>{if(e.target===$('photo-dialog'))$('photo-dialog').close()};
+function showImage(el,item){el.innerHTML='';const image=document.createElement('img');image.src=item.url;image.alt=item.title;el.append(image)}
+function setGlobe(item,smooth=true){const lng=item.place.lng,lat=item.place.lat;rotation=-lng;const layer=$('land-layer');layer.style.transition=smooth?'transform .65s cubic-bezier(.2,.7,.2,1)':'none';layer.style.transform='rotateY('+rotation+'deg) rotateX('+(-lat*.16)+'deg)';$('marker').style.left=(50+lng/3.6)+'%';$('marker').style.top=(50-lat/1.8)+'%';$('location-name').textContent=item.place.name;$('location-coords').textContent='Trip-level location'}
+function paint(){const item=current(),entry=timeline[selectedMonth];const active=$('active-photo'),art=active.querySelector('.photo-art');clearTimeout(swapTimer);active.classList.add('changing');swapTimer=window.setTimeout(()=>{art.className='photo-art';showImage(art,item);$('place-tag').textContent=item.place.name;$('photo-title').textContent=item.place.name;$('photo-date').textContent=item.date+' · '+String(selectedPhoto+1).padStart(2,'0')+' / '+String(galleryData[selectedMonth].length).padStart(2,'0');$('month-caption').textContent=entry.month+' '+entry.year;const gallery=galleryData[selectedMonth],prev=gallery[(selectedPhoto+gallery.length-1)%gallery.length],next=gallery[(selectedPhoto+1)%gallery.length];$('prev-photo').className='neighbor photo-art';$('next-photo').className='neighbor photo-art';showImage($('prev-photo'),prev);showImage($('next-photo'),next);$('prev-photo').setAttribute('aria-label','Previous photo: '+prev.title);$('next-photo').setAttribute('aria-label','Next photo: '+next.title);$('months').querySelectorAll('.month').forEach((b,i)=>{if(i===selectedMonth)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});setGlobe(item);active.classList.remove('changing');},130)}
+function selectMonth(i){if(!galleryData[i].length)return;selectedMonth=i;selectedPhoto=0;paint();const button=$('months').querySelectorAll('.month')[i],scroller=$('timeline-scroll');if(button.offsetTop<scroller.scrollTop||button.offsetTop+button.offsetHeight>scroller.scrollTop+scroller.clientHeight)scroller.scrollTop=button.offsetTop-scroller.clientHeight/2+button.offsetHeight/2}
+function stepPhoto(n){const length=galleryData[selectedMonth].length;selectedPhoto=(selectedPhoto+n+length)%length;paint()}
+function openPhoto(){const modal=$('modal-image');modal.className='modal-image photo-art';showImage(modal,current());$('photo-dialog').showModal()}
+$('prev-photo').onclick=()=>stepPhoto(-1);$('next-photo').onclick=()=>stepPhoto(1);$('active-photo').onclick=openPhoto;$('modal-close').onclick=()=>$('photo-dialog').close();$('photo-dialog').onclick=e=>{if(e.target===$('photo-dialog'))$('photo-dialog').close()};
 $('photo-stack').addEventListener('wheel',e=>{e.preventDefault();stepPhoto(e.deltaY>0?1:-1)},{passive:false});$('photo-stack').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();stepPhoto(1)}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();stepPhoto(-1)}});
-const earth=$('earth');earth.addEventListener('pointerdown',e=>{dragging=true;dragged=false;startX=e.clientX;baseRotation=rotation;earth.classList.add('dragging');earth.setPointerCapture(e.pointerId)});earth.addEventListener('pointermove',e=>{if(!dragging)return;const delta=(e.clientX-startX)*.65;if(Math.abs(delta)>4)dragged=true;rotation=baseRotation+delta;$('land-layer').style.transform='rotateY('+rotation+'deg)';$('marker').style.left=(50+longitude()/3.6)+'%'});earth.addEventListener('pointerup',()=>{if(!dragging)return;dragging=false;earth.classList.remove('dragging');if(dragged){const lng=longitude();let best=0,dist=999;galleryData[selectedMonth].forEach((p,i)=>{const d=Math.abs(((p.place.lng-lng+540)%360)-180);if(d<dist){dist=d;best=i}});selectedPhoto=best;paint()}else stepPhoto(1)});earth.addEventListener('pointercancel',()=>{dragging=false;earth.classList.remove('dragging')});
-paint();const timelineScroll=$('timeline-scroll'),initialMonth=$('months').querySelectorAll('.month')[24];timelineScroll.scrollTop=initialMonth.offsetTop-24;
+const earth=$('earth');earth.addEventListener('pointerdown',e=>{dragging=true;dragged=false;startX=e.clientX;baseRotation=rotation;earth.classList.add('dragging');earth.setPointerCapture(e.pointerId)});earth.addEventListener('pointermove',e=>{if(!dragging)return;const delta=(e.clientX-startX)*.65;if(Math.abs(delta)>4)dragged=true;rotation=baseRotation+delta;$('land-layer').style.transform='rotateY('+rotation+'deg)';$('marker').style.left=(50+longitude()/3.6)+'%'});earth.addEventListener('pointerup',()=>{if(!dragging)return;dragging=false;earth.classList.remove('dragging');if(dragged){setGlobe(current())}else stepPhoto(1)});earth.addEventListener('pointercancel',()=>{dragging=false;earth.classList.remove('dragging')});
+paint();const timelineScroll=$('timeline-scroll'),initialMonth=$('months').querySelectorAll('.month')[35];timelineScroll.scrollTop=initialMonth.offsetTop-24;
 </script>
 </body>
 </html>
