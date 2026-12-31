@@ -8,67 +8,93 @@
       {
         "src": "/photos/trips/new-mexico-2026-december/01-DSCF5232.jpg",
         "alt": "New Mexico photograph 1",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/new-mexico-2026-december/02-DSCF5250.jpg",
         "alt": "New Mexico photograph 2",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/new-mexico-2026-december/03-DSCF5284.jpg",
         "alt": "New Mexico photograph 3",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/new-mexico-2026-december/04-DSCF5304.jpg",
         "alt": "New Mexico photograph 4",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/new-mexico-2026-december/05-DSCF5305.jpg",
         "alt": "New Mexico photograph 5",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/new-mexico-2026-december/06-DSCF5348.jpg",
         "alt": "New Mexico photograph 6",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/new-mexico-2026-december/07-DSCF5350.jpg",
         "alt": "New Mexico photograph 7",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/new-mexico-2026-december/08-DSCF5352.jpg",
         "alt": "New Mexico photograph 8",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/new-mexico-2026-december/09-DSCF5354.jpg",
         "alt": "New Mexico photograph 9",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/new-mexico-2026-december/10-DSCF5355.jpg",
         "alt": "New Mexico photograph 10",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/new-mexico-2026-december/11-DSCF5363.jpg",
         "alt": "New Mexico photograph 11",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/new-mexico-2026-december/12-DSCF5373.jpg",
         "alt": "New Mexico photograph 12",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/new-mexico-2026-december/13-IMG_5649.jpg",
         "alt": "New Mexico photograph 13",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       }
     ]
   },
@@ -81,57 +107,79 @@
       {
         "src": "/photos/trips/quanzhou-2026-january/01-DSCF4696.jpg",
         "alt": "Quanzhou photograph 1",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/quanzhou-2026-january/02-DSCF4697-copy.jpg",
         "alt": "Quanzhou photograph 2",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/quanzhou-2026-january/03-DSCF4704-copy.jpg",
         "alt": "Quanzhou photograph 3",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/quanzhou-2026-january/04-DSCF4706-copy.jpg",
         "alt": "Quanzhou photograph 4",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/quanzhou-2026-january/05-DSCF4715-copy.jpg",
         "alt": "Quanzhou photograph 5",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/quanzhou-2026-january/06-DSCF4716.jpg",
         "alt": "Quanzhou photograph 6",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/quanzhou-2026-january/07-DSCF4719-copy.jpg",
         "alt": "Quanzhou photograph 7",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/quanzhou-2026-january/08-DSCF4721-copy.jpg",
         "alt": "Quanzhou photograph 8",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/quanzhou-2026-january/09-DSCF4723-copy.jpg",
         "alt": "Quanzhou photograph 9",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/quanzhou-2026-january/10-DSCF4728-copy.jpg",
         "alt": "Quanzhou photograph 10",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/quanzhou-2026-january/11-DSCF4733.jpg",
         "alt": "Quanzhou photograph 11",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       }
     ]
   },
@@ -144,62 +192,86 @@
       {
         "src": "/photos/trips/arizona-2025-november/01-A.jpg",
         "alt": "Arizona photograph 1",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1599,
+        "height": 2400
       },
       {
         "src": "/photos/trips/arizona-2025-november/02-B.jpg",
         "alt": "Arizona photograph 2",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/arizona-2025-november/03-C.jpg",
         "alt": "Arizona photograph 3",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/arizona-2025-november/04-D.jpg",
         "alt": "Arizona photograph 4",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/arizona-2025-november/05-E.jpg",
         "alt": "Arizona photograph 5",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/arizona-2025-november/06-F.jpg",
         "alt": "Arizona photograph 6",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/arizona-2025-november/07-G.jpg",
         "alt": "Arizona photograph 7",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/arizona-2025-november/08-H.jpg",
         "alt": "Arizona photograph 8",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/arizona-2025-november/09-H1.jpg",
         "alt": "Arizona photograph 9",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/arizona-2025-november/10-I.jpg",
         "alt": "Arizona photograph 10",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/arizona-2025-november/11-J.jpg",
         "alt": "Arizona photograph 11",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/arizona-2025-november/12-K.jpg",
         "alt": "Arizona photograph 12",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       }
     ]
   },
@@ -212,22 +284,30 @@
       {
         "src": "/photos/trips/honolulu-2024-november/01-a.jpg",
         "alt": "Honolulu photograph 1",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/honolulu-2024-november/02-b.jpg",
         "alt": "Honolulu photograph 2",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/honolulu-2024-november/03-DSCF3588.jpg",
         "alt": "Honolulu photograph 3",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/honolulu-2024-november/04-DSCF3680.jpg",
         "alt": "Honolulu photograph 4",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       }
     ]
   },
@@ -240,47 +320,65 @@
       {
         "src": "/photos/trips/north-carolina-2023-december/01-a.jpg",
         "alt": "North Carolina photograph 1",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1599
       },
       {
         "src": "/photos/trips/north-carolina-2023-december/02-DSCF2523.jpg",
         "alt": "North Carolina photograph 2",
-        "orientation": "portrait"
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/north-carolina-2023-december/03-DSCF2530.jpg",
         "alt": "North Carolina photograph 3",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/north-carolina-2023-december/04-DSCF2547.jpg",
         "alt": "North Carolina photograph 4",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/north-carolina-2023-december/05-DSCF2550.jpg",
         "alt": "North Carolina photograph 5",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/north-carolina-2023-december/06-DSCF2555.jpg",
         "alt": "North Carolina photograph 6",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/north-carolina-2023-december/07-DSCF2557.jpg",
         "alt": "North Carolina photograph 7",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/north-carolina-2023-december/08-DSCF2569.jpg",
         "alt": "North Carolina photograph 8",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
         "src": "/photos/trips/north-carolina-2023-december/09-DSCF2575.jpg",
         "alt": "North Carolina photograph 9",
-        "orientation": "landscape"
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       }
     ]
   }
