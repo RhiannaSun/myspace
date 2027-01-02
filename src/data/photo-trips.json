@@ -4,6 +4,11 @@
     "place": "New Mexico",
     "month": "December",
     "year": 2026,
+    "journal": [
+      "New Mexico brought 2026 to a close. We flew to Albuquerque and drove through Santa Fe and Taos, then south to Bandelier, White Sands, and Carlsbad Caverns. The land felt unlike anywhere else I’ve been: green and white, quiet, and rural. Much of it was flat and wide, cactus scattered across the land. It felt like living in an ocean.",
+      "The day before Christmas, it snowed in Santa Fe. Christmas Eve was cold and beautiful. We walked streets lit by farolitos, paper-bag lanterns, hot chocolate in hand. We wandered through galleries and watched a jazz performance inside.",
+      "Taos felt unlike anywhere else we visited. The day after Christmas Eve, we watched a traditional Pueblo dance. Photography wasn’t allowed. I thought of the people trying to send rockets into the universe from the heart of America. Keeping a tradition alive on Earth for thousands of years seemed equivalently remarkable to me."
+    ],
     "photos": [
       {
         "src": "/photos/trips/new-mexico-2026-december/01-DSCF5232.jpg",
@@ -95,6 +100,268 @@
         "orientation": "landscape",
         "width": 2400,
         "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "japan-2026-november",
+    "place": "Japan",
+    "month": "November",
+    "year": 2026,
+    "photos": [
+      {
+        "src": "/photos/trips/japan-2026-november/01-DSCF5178.jpg",
+        "alt": "Japan photograph 1",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/japan-2026-november/02-DSCF5186.jpg",
+        "alt": "Japan photograph 2",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/japan-2026-november/03-DSCF5205.jpg",
+        "alt": "Japan photograph 3",
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/photos/trips/japan-2026-november/04-DSCF5208.jpg",
+        "alt": "Japan photograph 4",
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/photos/trips/japan-2026-november/05-DSCF5213.jpg",
+        "alt": "Japan photograph 5",
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/photos/trips/japan-2026-november/06-DSCF5215.jpg",
+        "alt": "Japan photograph 6",
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/photos/trips/japan-2026-november/07-DSCF5223.jpg",
+        "alt": "Japan photograph 7",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/japan-2026-november/08-DSCF5228.jpg",
+        "alt": "Japan photograph 8",
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/photos/trips/japan-2026-november/09-DSCF5230.jpg",
+        "alt": "Japan photograph 9",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "amsterdam-2026-june",
+    "place": "Amsterdam",
+    "month": "June",
+    "year": 2026,
+    "photos": [
+      {
+        "src": "/photos/trips/amsterdam-2026-june/01-DSCF4868.jpg",
+        "alt": "Amsterdam photograph 1",
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/photos/trips/amsterdam-2026-june/02-DSCF4869.jpg",
+        "alt": "Amsterdam photograph 2",
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/photos/trips/amsterdam-2026-june/03-DSCF4871.jpg",
+        "alt": "Amsterdam photograph 3",
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/photos/trips/amsterdam-2026-june/04-DSCF4888.jpg",
+        "alt": "Amsterdam photograph 4",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/amsterdam-2026-june/05-DSCF4900.jpg",
+        "alt": "Amsterdam photograph 5",
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/photos/trips/amsterdam-2026-june/06-DSCF4902.jpg",
+        "alt": "Amsterdam photograph 6",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/amsterdam-2026-june/07-DSCF4914.jpg",
+        "alt": "Amsterdam photograph 7",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/amsterdam-2026-june/08-DSCF4923.jpg",
+        "alt": "Amsterdam photograph 8",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/amsterdam-2026-june/09-DSCF4943.jpg",
+        "alt": "Amsterdam photograph 9",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/amsterdam-2026-june/10-DSCF4950.jpg",
+        "alt": "Amsterdam photograph 10",
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/photos/trips/amsterdam-2026-june/11-DSCF4956.jpg",
+        "alt": "Amsterdam photograph 11",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "paris-2026-june",
+    "place": "Paris",
+    "month": "June",
+    "year": 2026,
+    "photos": [
+      {
+        "src": "/photos/trips/paris-2026-june/01-DSCF4755.jpg",
+        "alt": "Paris photograph 1",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/paris-2026-june/02-DSCF4756.jpg",
+        "alt": "Paris photograph 2",
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/photos/trips/paris-2026-june/03-DSCF4758.jpg",
+        "alt": "Paris photograph 3",
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/photos/trips/paris-2026-june/04-DSCF4782.jpg",
+        "alt": "Paris photograph 4",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/paris-2026-june/05-DSCF4785.jpg",
+        "alt": "Paris photograph 5",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/paris-2026-june/06-DSCF4786.jpg",
+        "alt": "Paris photograph 6",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/paris-2026-june/07-DSCF4811.jpg",
+        "alt": "Paris photograph 7",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/paris-2026-june/08-DSCF4816.jpg",
+        "alt": "Paris photograph 8",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/paris-2026-june/09-DSCF4822.jpg",
+        "alt": "Paris photograph 9",
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/photos/trips/paris-2026-june/10-DSCF4838.jpg",
+        "alt": "Paris photograph 10",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/paris-2026-june/11-DSCF4849.jpg",
+        "alt": "Paris photograph 11",
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/photos/trips/paris-2026-june/12-DSCF4852.jpg",
+        "alt": "Paris photograph 12",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/paris-2026-june/13-DSCF4973.jpg",
+        "alt": "Paris photograph 13",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/paris-2026-june/14-DSCF4974.jpg",
+        "alt": "Paris photograph 14",
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       }
     ]
   },
@@ -246,21 +513,21 @@
         "height": 2400
       },
       {
-        "src": "/photos/trips/arizona-2025-november/09-H1.jpg",
+        "src": "/photos/trips/arizona-2025-november/09-I.jpg",
         "alt": "Arizona photograph 9",
         "orientation": "portrait",
         "width": 1600,
         "height": 2400
       },
       {
-        "src": "/photos/trips/arizona-2025-november/10-I.jpg",
+        "src": "/photos/trips/arizona-2025-november/10-J.jpg",
         "alt": "Arizona photograph 10",
         "orientation": "portrait",
         "width": 1600,
         "height": 2400
       },
       {
-        "src": "/photos/trips/arizona-2025-november/11-J.jpg",
+        "src": "/photos/trips/arizona-2025-november/11-J1.jpg",
         "alt": "Arizona photograph 11",
         "orientation": "portrait",
         "width": 1600,
@@ -296,15 +563,142 @@
         "height": 1600
       },
       {
-        "src": "/photos/trips/honolulu-2024-november/03-DSCF3588.jpg",
+        "src": "/photos/trips/honolulu-2024-november/03-DSCF3550.jpg",
         "alt": "Honolulu photograph 3",
         "orientation": "landscape",
         "width": 2400,
         "height": 1600
       },
       {
-        "src": "/photos/trips/honolulu-2024-november/04-DSCF3680.jpg",
+        "src": "/photos/trips/honolulu-2024-november/04-DSCF3651.jpg",
         "alt": "Honolulu photograph 4",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/honolulu-2024-november/05-DSCF3666.jpg",
+        "alt": "Honolulu photograph 5",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/honolulu-2024-november/06-DSCF3672.jpg",
+        "alt": "Honolulu photograph 6",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "new-orleans-2024-may",
+    "place": "New Orleans",
+    "month": "May",
+    "year": 2024,
+    "photos": [
+      {
+        "src": "/photos/trips/new-orleans-2024-may/01-A.jpg",
+        "alt": "New Orleans photograph 1",
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/photos/trips/new-orleans-2024-may/02-B.jpg",
+        "alt": "New Orleans photograph 2",
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/photos/trips/new-orleans-2024-may/03-C.jpg",
+        "alt": "New Orleans photograph 3",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/new-orleans-2024-may/04-DSCF2864.jpg",
+        "alt": "New Orleans photograph 4",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/new-orleans-2024-may/05-DSCF2872.jpg",
+        "alt": "New Orleans photograph 5",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/new-orleans-2024-may/06-DSCF3032.jpg",
+        "alt": "New Orleans photograph 6",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/new-orleans-2024-may/07-DSCF3041.jpg",
+        "alt": "New Orleans photograph 7",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/new-orleans-2024-may/08-DSCF3104.jpg",
+        "alt": "New Orleans photograph 8",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/new-orleans-2024-may/09-DSCF3107.jpg",
+        "alt": "New Orleans photograph 9",
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/photos/trips/new-orleans-2024-may/10-DSCF3116.jpg",
+        "alt": "New Orleans photograph 10",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/new-orleans-2024-may/11-DSCF3125.jpg",
+        "alt": "New Orleans photograph 11",
+        "orientation": "portrait",
+        "width": 1599,
+        "height": 2400
+      },
+      {
+        "src": "/photos/trips/new-orleans-2024-may/12-DSCF3129.jpg",
+        "alt": "New Orleans photograph 12",
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/photos/trips/new-orleans-2024-may/13-DSCF3137.jpg",
+        "alt": "New Orleans photograph 13",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/new-orleans-2024-may/14-DSCF3148.jpg",
+        "alt": "New Orleans photograph 14",
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/photos/trips/new-orleans-2024-may/15-DSCF3153.jpg",
+        "alt": "New Orleans photograph 15",
         "orientation": "landscape",
         "width": 2400,
         "height": 1600

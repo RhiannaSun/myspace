@@ -35,6 +35,11 @@ for (let index = 0; index < photos.length;) {
         <div><span class="trip-kicker">Photography · {trip.place}</span><h1>{trip.month} {trip.year}</h1></div>
         <span class="trip-count">{String(photos.length).padStart(2, '0')} photographs</span>
       </header>
+      {trip.journal && (
+        <article class="trip-journal" aria-label={`${trip.place} travel journal`}>
+          {trip.journal.map((paragraph) => <p>{paragraph}</p>)}
+        </article>
+      )}
       <div class="trip-gallery">
         {photoRows.map((row) => (
           <div class:list={['trip-row', `trip-row-${row.orientation}`]}>

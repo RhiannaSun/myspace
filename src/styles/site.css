@@ -145,10 +145,12 @@ body.home-page{height:100svh;min-height:520px;display:block;overflow:hidden}
 .trip-page-shell .home-layout{height:auto;min-height:100svh;align-items:start}
 .trip-page-shell .home-sidebar{position:sticky;top:0;height:100svh}
 .trip-content{min-width:0;padding:clamp(28px,5vh,52px) clamp(24px,4.5vw,66px) 64px}
-.trip-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:clamp(26px,5vh,54px)}
+.trip-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;border-bottom:0}
 .trip-kicker{display:block;margin-bottom:8px;color:#92928e;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
 .trip-heading h1{margin:0;color:#20201e;font:400 clamp(25px,3vw,36px)/1.1 "Instrument Serif",Georgia,serif}
 .trip-count{padding-bottom:3px;color:#a6a6a2;font-size:9px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.trip-journal{max-width:680px;margin:0 auto 24px;padding-bottom:16px;border-bottom:1px solid var(--line);color:#969690}
+.trip-journal p{margin:0 0 10px;font:400 13px/1.6 "Instrument Serif",Georgia,serif}
 .trip-gallery{display:flex;flex-direction:column;gap:clamp(42px,8vh,86px)}
 .trip-row{display:grid;align-items:start;gap:clamp(16px,2.2vw,32px)}
 .trip-row-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -160,7 +162,9 @@ body.home-page{height:100svh;min-height:520px;display:block;overflow:hidden}
   .trip-page-shell .home-layout{grid-template-columns:1fr;grid-template-rows:auto auto}
   .trip-page-shell .home-sidebar{position:relative;top:auto;height:auto}
   .trip-content{padding:26px 0 42px}
-  .trip-heading{margin-bottom:26px}
+  .trip-heading{margin-bottom:14px}
+  .trip-journal{margin-bottom:26px}
+  .trip-journal p{font-size:13px}
   .trip-gallery{gap:46px}
   .trip-row-pair{gap:12px}
   .trip-figure img{max-width:100%}
