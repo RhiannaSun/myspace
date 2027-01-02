@@ -10,7 +10,8 @@ export function getStaticPaths() {
   ];
 }
 const {title,text}=Astro.props;
+const isSideB = Astro.params.section === 'side-b';
 ---
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title} — Rhianna Sun</title></head>
-<body class="section-page"><main class="home-layout"><SiteSidebar /><section class="section-content"><a class="back" href="/">← Home</a><h1>{title}</h1><p>{text}</p></section></main></body></html>
+<body class="section-page"><main class="home-layout"><SiteSidebar /><section class="section-content"><a class="back" href="/">← Home</a><h1>{title}</h1>{isSideB ? <a class="side-b-entry" href="/side-b/painting"><span>Paintings</span><span aria-hidden="true">↗</span></a> : <p>{text}</p>}</section></main></body></html>

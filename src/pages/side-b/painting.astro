@@ -1,0 +1,93 @@
+---
+import '../../styles/site.css';
+import SiteSidebar from '../../components/SiteSidebar.astro';
+
+const paintings = [
+  { src: '/art/painting/A.jpg', width: 2411, height: 1808, alt: 'Painting A', caption: 'My first painting', description: 'I had sketched before, but this was my first time trying oil paint and color. When I was fifteen, I spent a summer learning from a young painter from Hong Kong. I lost many of my other paintings while moving. I still like this one for its color contrast, and for what it taught me about layering color. It may be based on another work, though I can’t remember which.' },
+  { src: '/art/painting/B.jpg', width: 2159, height: 1619, alt: 'Painting B', caption: 'A painting-knife experiment', description: 'I didn’t think too much while making this one. I let the colors flow across the canvas, and it turned out not too bad. The process reminded me that I can worry too much about each little step, when sometimes I don’t have to.' },
+  { src: '/art/painting/C.jpg', width: 2214, height: 2216, alt: 'Painting C', caption: 'For my mom · 2017', description: 'I made this for my mom when I went home for a month during winter break in 2017, while I was studying in the States. It still hangs at my parents’ house.' },
+  { src: '/art/painting/D.jpeg', width: 5221, height: 3916, alt: 'Painting D', caption: 'Inspired by David Shrigley · September 2025', description: 'I made these two paintings in September 2025, inspired by David Shrigley.\n\nThe clock on the left comes from a rule in my work life: meetings start at :05, leaving a few minutes for people running late from the previous one. It feels like a small portrait of Silicon Valley’s busy pace and the unspoken rules that grow around it.\n\nThe little figure in the cool blue background is a miniature of us living in the modern age of LLMs. Around him are the words, “I didn’t mean it. ChatGPT said that.” The blue and yellow color gives the sentence a sense of distance: a person stepping away from words that still came from them. It leaves me with a question: how can we use AI to express ourselves more clearly without letting it replace our sense of self?' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Paintings by Rhianna Sun." />
+    <title>Paintings — Rhianna Sun</title>
+  </head>
+  <body class="art-page-shell">
+    <main class="home-layout">
+      <SiteSidebar />
+      <section class="art-content" aria-labelledby="paintings-title">
+        <a class="back" href="/side-b">← Side B</a>
+        <div class="art-heading">
+          <h1 id="paintings-title">Paintings</h1>
+          <span>4 works</span>
+        </div>
+        <div class="art-gallery art-gallery--floating" data-art-gallery>
+          {paintings.map((painting, index) => (
+            <button class="art-work" type="button" data-art-work data-art-index={index} aria-expanded="false" aria-controls={`painting-detail-${index}`} aria-label={`View ${painting.caption}`}>
+              <span class="art-work-image"><img src={painting.src} width={painting.width} height={painting.height} alt={painting.alt} loading='eager' /></span>
+              <span class="art-work-caption">{painting.caption}</span>
+            </button>
+          ))}
+        </div>
+        <section class="art-detail-view" data-art-detail-view hidden aria-label="Painting details">
+          <button class="art-back-to-gallery" type="button" data-art-close>← All paintings</button>
+          <div class="art-gallery" data-art-slides>
+          {paintings.map((painting, index) => (
+            <figure class="art-slide" data-art-slide hidden={index !== 0} aria-roledescription="slide" aria-label={`${index + 1} of ${paintings.length}`}>
+              <div class="art-stage">
+                <img src={painting.src} width={painting.width} height={painting.height} alt={painting.alt} loading="eager" />
+              </div>
+              <figcaption class="art-details">
+                <span class="art-caption">{painting.caption}</span>
+                <div class="art-description">
+                  {painting.description.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+              </figcaption>
+            </figure>
+          ))}
+          </div>
+          <nav class="art-controls" aria-label="Painting navigation">
+            <button type="button" data-art-previous aria-label="Previous painting">← Previous</button>
+            <span class="art-position" aria-live="polite"><span data-art-current>01</span> / {String(paintings.length).padStart(2, '0')}</span>
+            <button type="button" data-art-next aria-label="Next painting">Next →</button>
+          </nav>
+        </section>
+      </section>
+    </main>
+    <script>
+      const works = [...document.querySelectorAll('[data-art-work]')];
+      const gallery = document.querySelector('[data-art-gallery]');
+      const detailView = document.querySelector('[data-art-detail-view]');
+      const slides = [...(detailView?.querySelectorAll('[data-art-slide]') ?? [])];
+      const currentLabel = detailView?.querySelector('[data-art-current]');
+      let activeIndex = 0;
+
+      const showSlide = (index) => {
+        if (!slides.length) return;
+        activeIndex = (index + slides.length) % slides.length;
+        slides.forEach((slide, slideIndex) => { slide.hidden = slideIndex !== activeIndex; });
+        if (currentLabel) currentLabel.textContent = String(activeIndex + 1).padStart(2, '0');
+      };
+      const openDetail = (index) => {
+        showSlide(index);
+        if (gallery) gallery.hidden = true;
+        if (detailView) detailView.hidden = false;
+      };
+      const closeDetail = () => {
+        if (detailView) detailView.hidden = true;
+        if (gallery) gallery.hidden = false;
+        works.forEach((work) => work.setAttribute('aria-expanded', 'false'));
+      };
+
+      works.forEach((work) => work.addEventListener('click', () => openDetail(Number(work.dataset.artIndex))));
+      detailView?.querySelector('[data-art-close]')?.addEventListener('click', closeDetail);
+      detailView?.querySelector('[data-art-previous]')?.addEventListener('click', () => showSlide(activeIndex - 1));
+      detailView?.querySelector('[data-art-next]')?.addEventListener('click', () => showSlide(activeIndex + 1));
+    </script>
+  </body>
+</html>
