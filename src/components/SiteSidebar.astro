@@ -20,7 +20,7 @@ const sideBIsOpen = currentPath.startsWith('/side-b');
       <details class="nav-group" open={sideBIsOpen}>
         <summary class="home-link" aria-current={sideBIsOpen ? 'page' : undefined}>Side B</summary>
         <div class="photo-subnav">
-          <a class="home-sublink" href="/side-b/painting" aria-current={currentPath === '/side-b/painting' ? 'page' : undefined}>Painting</a>
+          <a class="home-sublink" href="/side-b/painting" aria-current={currentPath === '/side-b/painting' ? 'page' : undefined}>Paintings</a>
         </div>
       </details>
       {links.map((link) => <a class="home-link" href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>{link.title}</a>)}
