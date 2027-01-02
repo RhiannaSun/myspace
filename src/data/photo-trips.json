@@ -110,35 +110,35 @@
     "year": 2026,
     "photos": [
       {
-        "src": "/photos/trips/japan-2026-november/01-DSCF5178.jpg",
+        "src": "/photos/trips/japan-2026-november/01-A.jpg",
         "alt": "Japan photograph 1",
-        "orientation": "landscape",
-        "width": 2400,
-        "height": 1600
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
-        "src": "/photos/trips/japan-2026-november/02-DSCF5186.jpg",
+        "src": "/photos/trips/japan-2026-november/02-DSCF5178.jpg",
         "alt": "Japan photograph 2",
         "orientation": "landscape",
         "width": 2400,
         "height": 1600
       },
       {
-        "src": "/photos/trips/japan-2026-november/03-DSCF5205.jpg",
+        "src": "/photos/trips/japan-2026-november/03-DSCF5186.jpg",
         "alt": "Japan photograph 3",
-        "orientation": "portrait",
-        "width": 1600,
-        "height": 2400
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
-        "src": "/photos/trips/japan-2026-november/04-DSCF5208.jpg",
+        "src": "/photos/trips/japan-2026-november/04-DSCF5205.jpg",
         "alt": "Japan photograph 4",
         "orientation": "portrait",
         "width": 1600,
         "height": 2400
       },
       {
-        "src": "/photos/trips/japan-2026-november/05-DSCF5213.jpg",
+        "src": "/photos/trips/japan-2026-november/05-DSCF5208.jpg",
         "alt": "Japan photograph 5",
         "orientation": "portrait",
         "width": 1600,
@@ -181,32 +181,32 @@
     "year": 2026,
     "photos": [
       {
-        "src": "/photos/trips/amsterdam-2026-june/01-DSCF4868.jpg",
+        "src": "/photos/trips/amsterdam-2026-june/01-A.jpg",
         "alt": "Amsterdam photograph 1",
         "orientation": "portrait",
         "width": 1600,
         "height": 2400
       },
       {
-        "src": "/photos/trips/amsterdam-2026-june/02-DSCF4869.jpg",
+        "src": "/photos/trips/amsterdam-2026-june/02-B.jpg",
         "alt": "Amsterdam photograph 2",
-        "orientation": "portrait",
-        "width": 1600,
-        "height": 2400
+        "orientation": "landscape",
+        "width": 2400,
+        "height": 1600
       },
       {
-        "src": "/photos/trips/amsterdam-2026-june/03-DSCF4871.jpg",
+        "src": "/photos/trips/amsterdam-2026-june/03-DSCF4869.jpg",
         "alt": "Amsterdam photograph 3",
         "orientation": "portrait",
         "width": 1600,
         "height": 2400
       },
       {
-        "src": "/photos/trips/amsterdam-2026-june/04-DSCF4888.jpg",
+        "src": "/photos/trips/amsterdam-2026-june/04-DSCF4871.jpg",
         "alt": "Amsterdam photograph 4",
-        "orientation": "landscape",
-        "width": 2400,
-        "height": 1600
+        "orientation": "portrait",
+        "width": 1600,
+        "height": 2400
       },
       {
         "src": "/photos/trips/amsterdam-2026-june/05-DSCF4900.jpg",
